@@ -1,0 +1,121 @@
+version: 2
+
+models:
+  - name: stg_bookings
+    description: "Cleaned and typed booking transactions from the application database."
+    columns:
+      - name: booking_id
+        description: "Primary key."
+        data_tests:
+          - unique
+          - not_null
+      - name: credits_consumed
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 10000
+              severity: warn
+
+  - name: stg_spaces
+    description: "Cleaned and typed coworking space records."
+    columns:
+      - name: space_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_companies
+    description: "Cleaned and typed B2B client company records."
+    columns:
+      - name: company_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_plans
+    description: "Cleaned and typed subscription plan records."
+    columns:
+      - name: plan_id
+        data_tests:
+          - unique
+          - not_null
+      - name: monthly_credits
+        data_tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+
+  - name: stg_users
+    description: "Cleaned and typed user (employee) records. Inferred table."
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+      - name: company_id
+        data_tests:
+          - not_null
+
+  - name: stg_booking_types
+    description: "Reference table for booking type classifications. Inferred."
+    columns:
+      - name: booking_type_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_booking_statuses
+    description: "Reference table for booking lifecycle statuses. Inferred."
+    columns:
+      - name: status_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_groups
+    description: "Space group/network records. Inferred."
+    columns:
+      - name: group_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_booking_reasons
+    description: "Inferred table for booking motivations (meeting, focus, event)."
+    columns:
+      - name: booking_reason_id
+        data_tests: [unique, not_null]
+      - name: booking_reason_name
+        data_tests: [not_null]
+
+  - name: stg_packages
+    description: "Credit package transactions purchased by companies."
+    columns:
+      - name: package_id
+        data_tests: [unique, not_null]
+      - name: company_id
+        data_tests: [not_null, relationships: {to: ref('stg_companies'), field: company_id}]
+      - name: package_credits
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+
+  - name: stg_cities
+    description: "Geographical reference for spaces and user locations."
+    columns:
+      - name: city_id
+        data_tests: [unique, not_null]
+      - name: city_name
+        data_tests: [not_null]
+
+  - name: stg_hubspot_deals
+    description: "Cleaned CRM data from Hubspot for B2B analysis."
+    columns:
+      - name: hubspot_deal_id
+        data_tests: [unique, not_null]
+      - name: company_id
+        data_tests: [not_null]
+      - name: deal_amount
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0

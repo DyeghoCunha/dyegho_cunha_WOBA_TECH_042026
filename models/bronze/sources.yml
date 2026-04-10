@@ -1,0 +1,261 @@
+version: 2
+
+sources:
+  - name: raw_bookings
+    description: >
+      Raw data ingested from Woba's MySQL application database via Airbyte/DLT 
+      into S3 (Parquet format), cataloged in AWS Glue Data Catalog.
+    database: awsdatacatalog
+    schema: raw_bookings
+    loader: airbyte
+    loaded_at_field: _airbyte_extracted_at
+    freshness:
+      warn_after: { count: 12, period: hour }
+      error_after: { count: 24, period: hour }
+
+    tables:
+      - name: bookings
+        description: >
+          Core transactional table containing every booking made on the Woba 
+          platform. Each row represents a single booking event — a reservation 
+          of a workspace by a user on behalf of a company.
+        columns:
+          - name: booking_id
+            description: Primary key. Unique identifier for each booking.
+            data_tests:
+              - unique
+              - not_null
+          - name: date_id
+            description: Foreign key to the date dimension (YYYYMMDD integer format).
+          - name: space_id
+            description: Foreign key to the space (coworking venue) where the booking was made.
+          - name: user_id
+            description: Foreign key to the user (employee) who made the booking.
+          - name: company_id
+            description: Foreign key to the company (B2B client) the user belongs to.
+          - name: group_id
+            description: Foreign key to the office group (cluster of spaces managed together).
+          - name: plan_id
+            description: Foreign key to the subscription plan the company holds.
+          - name: booking_type_id
+            description: Foreign key to the booking type (day pass, meeting room, private office, etc.).
+          - name: status_id
+            description: Foreign key to the booking status (confirmed, completed, cancelled, no-show, etc.).
+          - name: credits
+            description: Number of credits consumed by this booking.
+          - name: credits_in_money
+            description: Monetary equivalent of the credits consumed (BRL).
+          - name: check_in_datetime
+            description: Timestamp when the user checked into the space.
+          - name: check_out_datetime
+            description: Timestamp when the user checked out of the space.
+          - name: check_in_latitude
+            description: GPS latitude captured at check-in (mobile app).
+          - name: check_in_longitude
+            description: GPS longitude captured at check-in (mobile app).
+          - name: is_cancelled
+            description: Boolean flag indicating whether the booking was cancelled.
+          - name: is_no_show
+            description: Boolean flag indicating whether the user did not show up.
+          - name: is_future
+            description: Boolean flag indicating whether the booking is scheduled for the future.
+          - name: app_type
+            description: Platform used to make the booking (web, ios, android).
+          - name: created_at
+            description: Timestamp when the booking record was created.
+          - name: updated_at
+            description: Timestamp of the last update to the booking record.
+
+      - name: spaces
+        description: >
+          Dimension table for coworking spaces (venues) available on the Woba 
+          platform. Spaces can change tier, capacity, and category over time.
+        columns:
+          - name: space_id
+            description: Primary key. Unique identifier for each space.
+            data_tests:
+              - unique
+              - not_null
+          - name: space_name
+            description: Display name of the coworking space.
+          - name: vanity_name
+            description: URL-friendly slug for the space.
+          - name: country
+            description: Country where the space is located.
+          - name: city
+            description: City where the space is located.
+          - name: neighborhood
+            description: Neighborhood or district within the city.
+          - name: address
+            description: Full street address.
+          - name: latitude
+            description: Geographic latitude of the space.
+          - name: longitude
+            description: Geographic longitude of the space.
+          - name: timezone
+            description: IANA timezone of the space (e.g., America/Sao_Paulo).
+          - name: space_type
+            description: Type of space (coworking, virtual office, meeting room hub, etc.).
+          - name: category
+            description: Category classification of the space.
+          - name: level
+            description: Quality level classification.
+          - name: tier
+            description: Pricing/service tier (changes over time — tracked via SCD Type 2).
+          - name: total_seats
+            description: Total number of available seats/desks.
+          - name: available_seats
+            description: Currently available seats (may fluctuate).
+          - name: total_private_rooms
+            description: Number of private rooms/offices available.
+          - name: is_active
+            description: Whether the space is currently active on the platform.
+          - name: created_at
+            description: Timestamp when the space was first registered.
+          - name: updated_at
+            description: Timestamp of the last update to the space record.
+
+      - name: companies
+        description: >
+          Dimension table for B2B client companies subscribed to Woba. Each 
+          company has a subscription plan and one or more employee users.
+        columns:
+          - name: company_id
+            description: Primary key. Unique identifier for each company.
+            data_tests:
+              - unique
+              - not_null
+          - name: company_name
+            description: Legal or trade name of the company.
+          - name: industry
+            description: Industry vertical (technology, finance, healthcare, etc.).
+          - name: employee_count
+            description: Number of employees registered on the Woba platform.
+          - name: is_active
+            description: Whether the company currently has an active subscription.
+          - name: created_at
+            description: Timestamp when the company was first registered.
+          - name: updated_at
+            description: Timestamp of the last update to the company record.
+
+      - name: plans
+        description: >
+          Dimension table for subscription plans available on the Woba platform. 
+          Plans define the monthly credit allocation and pricing.
+        columns:
+          - name: plan_id
+            description: Primary key. Unique identifier for each plan.
+            data_tests:
+              - unique
+              - not_null
+          - name: plan_name
+            description: Display name of the plan.
+          - name: plan_type
+            description: Plan category (starter, business, enterprise, custom, etc.).
+          - name: monthly_credits
+            description: Number of credits allocated per month under this plan.
+          - name: plan_value
+            description: Monthly subscription price in BRL.
+          - name: is_active
+            description: Whether the plan is currently offered.
+          - name: created_at
+            description: Timestamp when the plan was created.
+          - name: updated_at
+            description: Timestamp of the last update to the plan record.
+
+  - name: raw_bookings_inferred
+    description: >
+      Tables inferred as necessary for the bookings domain but not provided 
+      in the raw schema. These are expected to exist in the MySQL application 
+      database and should be confirmed with the engineering team.
+    database: awsdatacatalog
+    schema: raw_bookings
+    loader: airbyte
+    loaded_at_field: _airbyte_extracted_at
+    freshness:
+      warn_after: { count: 12, period: hour }
+      error_after: { count: 24, period: hour }
+
+    tables:
+      - name: users
+        description: >
+          Inferred table for platform users (employees of B2B client companies). 
+          Each user belongs to a company and makes bookings on the platform.
+        columns:
+          - name: user_id
+            description: Primary key.
+          - name: company_id
+            description: Foreign key to the company the user belongs to.
+          - name: user_name
+            description: Full name of the user.
+          - name: email
+            description: User email address.
+          - name: role
+            description: Role within the company (admin, manager, employee).
+          - name: is_active
+            description: Whether the user account is active.
+          - name: created_at
+            description: Account creation timestamp.
+          - name: updated_at
+            description: Last update timestamp.
+
+      - name: booking_types
+        description: >
+          Inferred reference table for booking type classifications 
+          (day pass, meeting room, private office, dedicated desk, etc.).
+        columns:
+          - name: booking_type_id
+            description: Primary key.
+          - name: booking_type_name
+            description: Name of the booking type.
+          - name: description
+            description: Detailed description.
+          - name: is_active
+            description: Whether this type is currently available.
+
+      - name: booking_statuses
+        description: >
+          Inferred reference table for booking lifecycle statuses 
+          (pending, confirmed, completed, cancelled, no_show, expired).
+        columns:
+          - name: status_id
+            description: Primary key.
+          - name: status_name
+            description: Name of the status.
+          - name: description
+            description: Description of what the status means.
+          - name: is_terminal
+            description: Whether this is a terminal (final) status.
+
+      - name: groups
+        description: >
+          Inferred table for space groups — clusters of coworking spaces 
+          managed together by the same operator or network.
+        columns:
+          - name: group_id
+            description: Primary key.
+          - name: group_name
+            description: Name of the space group/network.
+          - name: is_active
+            description: Whether the group is currently active.
+          - name: created_at
+            description: Creation timestamp.
+          - name: updated_at
+            description: Last update timestamp.
+
+      - name: booking_reasons
+        description: "Inferred table for booking motivations as noted in the test instructions."
+      - name: packages
+        description: "Extra credit packages purchased by companies outside their monthly plans."
+      - name: cities
+        description: "Reference table for cities where Woba operates, used for geolocation features."
+
+  - name: raw_hubspot
+    description: "CRM data from Hubspot, containing sales pipeline and deal information."
+    database: awsdatacatalog
+    schema: raw_hubspot
+    loader: airbyte
+    loaded_at_field: _airbyte_extracted_at
+    tables:
+      - name: deals
+        description: "Sales opportunities and values for B2B accounts."
