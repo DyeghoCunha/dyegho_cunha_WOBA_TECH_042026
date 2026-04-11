@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: mart_credit_utilization
+    description: >
+      Credit utilization analysis per company × plan × month. Answers: "What is the 
+      credit utilization rate by company over the last 3 months, segmented by plan type, 
+      compared to the overall average?"
+    columns:
+      - name: utilization_key
+        data_tests:
+          - unique
+          - not_null
+      - name: credit_utilization_rate
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 5.0
+              severity: warn
+      - name: company_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_companies')
+              field: company_id
+
+  - name: mart_space_performance
+    description: >
+      Monthly space performance metrics for the Operations dashboard. 
+      Includes occupancy, cancellation, no-show, revenue, and engagement KPIs.
+    columns:
+      - name: space_performance_key
+        data_tests:
+          - unique
+          - not_null
+      - name: occupancy_rate
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 10.0
+              severity: warn
+      - name: cancellation_rate
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 1.0
+
+  - name: mart_company_health
+    description: >
+      Company-level health scoring combining RFM segmentation, churn risk 
+      indicators, engagement metrics, and cross-sell/expansion signals. 
+      Monthly snapshot grain.
+    columns:
+      - name: company_health_key
+        data_tests:
+          - unique
+          - not_null
+      - name: rfm_segment
+        data_tests:
+          - accepted_values:
+              values: ['champion', 'loyal', 'promising', 'at_risk', 'hibernating', 'lost', 'needs_attention']
+      - name: churn_risk_tier
+        data_tests:
+          - accepted_values:
+              values: ['low', 'medium', 'high', 'critical']
+      - name: churn_risk_score
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 100
+
+  - name: mart_cohort_retention
+    description: >
+      Company-level cohort retention analysis. Tracks how many companies 
+      from each signup cohort remain active N months later.
+    columns:
+      - name: cohort_key
+        data_tests:
+          - unique
+          - not_null
+      - name: retention_rate
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 1.0
+      - name: months_since_signup
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 12
+
+exposures:
+  - name: operations_dashboard
+    description: >
+      Power BI dashboard for the Head of Operations tracking space partner 
+      performance. Consumes mart_space_performance and mart_credit_utilization.
+    type: dashboard
+    maturity: medium
+    owner:
+      name: Analytics Engineering
+      email: analytics@woba.com.br
+    depends_on:
+      - ref('mart_space_performance')
+      - ref('mart_credit_utilization')
+
+  - name: churn_detection_pipeline
+    description: >
+      Python pipeline that identifies companies at risk of churning 
+      (utilization < 30%) and outputs a structured file for CRM integration.
+    type: application
+    maturity: low
+    owner:
+      name: Analytics Engineering
+      email: analytics@woba.com.br
+    depends_on:
+      - ref('mart_credit_utilization')
+      - ref('mart_company_health')
+
+  - name: space_recommendation_feature
+    description: >
+      Product feature for recommending spaces to collaborators based on 
+      booking history, preferences, and location. Future consumer of the 
+      analytical layer.
+    type: ml
+    maturity: low
+    owner:
+      name: Data & Product
+      email: data@woba.com.br
+    depends_on:
+      - ref('fact_bookings')
+      - ref('dim_spaces')
+      - ref('dim_users')
+      - ref('mart_company_health')

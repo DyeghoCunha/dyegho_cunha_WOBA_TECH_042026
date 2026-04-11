@@ -1,0 +1,113 @@
+name: dbt CI — Pull Request
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'models/**'
+      - 'macros/**'
+      - 'tests/**'
+      - 'snapshots/**'
+      - 'dbt_project.yml'
+      - 'packages.yml'
+
+env:
+  DBT_PROFILES_DIR: .
+  DBT_TARGET: ci
+  AWS_REGION: us-east-1
+
+jobs:
+  dbt-ci:
+    name: dbt Build & Test (CI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # needed for state:modified detection
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install dbt-athena-community==1.8.* dbt-core==1.8.*
+          pip install sqlfluff
+
+      - name: Install dbt packages
+        run: dbt deps
+
+      - name: Validate project compiles
+        run: dbt compile --target ci
+
+      - name: SQL lint (sqlfluff)
+        run: |
+          sqlfluff lint models/ \
+            --dialect athena \
+            --exclude-rules LT05,AM04 \
+            --ignore parsing \
+            || true  # warn-only, don't block PR
+
+      - name: dbt build (modified models only)
+        run: |
+          dbt build \
+            --target ci \
+            --select state:modified+ \
+            --defer \
+            --state ./target \
+            --fail-fast
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
+      - name: Run dbt tests
+        run: |
+          dbt test \
+            --target ci \
+            --select state:modified+ \
+            --defer \
+            --state ./target
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+
+      - name: Generate docs
+        run: dbt docs generate --target ci
+
+      - name: Upload CI artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-ci-artifacts
+          path: |
+            target/manifest.json
+            target/run_results.json
+            target/catalog.json
+          retention-days: 7
+
+      - name: Comment PR with results
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let results = 'dbt CI completed.';
+            try {
+              const run = JSON.parse(fs.readFileSync('target/run_results.json', 'utf8'));
+              const pass = run.results.filter(r => r.status === 'pass').length;
+              const fail = run.results.filter(r => r.status === 'fail' || r.status === 'error').length;
+              const warn = run.results.filter(r => r.status === 'warn').length;
+              results = `### dbt CI Results\n✅ Pass: ${pass} | ❌ Fail: ${fail} | ⚠️ Warn: ${warn}`;
+            } catch (e) { /* run_results may not exist if compile failed */ }
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: results
+            });
