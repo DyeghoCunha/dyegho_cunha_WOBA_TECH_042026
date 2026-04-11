@@ -1,0 +1,236 @@
+version: 2
+
+sources:
+  - name: raw_bookings
+    description: "Dados brutos ingeridos do MySQL da aplicação Woba via Airbyte/DLT no S3"
+    schema: raw_bookings
+    loader: airbyte
+    loaded_at_field: updated_at
+    freshness:
+      warn_after: { count: 24, period: hour }
+      error_after: { count: 48, period: hour }
+
+    tables:
+      - name: bookings
+        description: "Reservas de espaços de coworking — tabela transacional principal"
+        columns:
+          - name: booking_id
+            description: "PK — Identificador único da reserva"
+          - name: date_id
+            description: "Data da reserva no formato YYYYMMDD"
+          - name: space_id
+            description: "FK — Espaço onde a reserva foi feita"
+          - name: user_id
+            description: "FK — Usuário que fez a reserva"
+          - name: company_id
+            description: "FK — Empresa do usuário"
+          - name: group_id
+            description: "FK — Grupo/rede do espaço"
+          - name: plan_id
+            description: "FK — Plano de assinatura utilizado"
+          - name: booking_type_id
+            description: "FK — Tipo de reserva (hot desk, sala privativa, etc.)"
+          - name: status_id
+            description: "FK — Status da reserva"
+          - name: reason_id
+            description: "FK — Motivo da reserva"
+          - name: credits
+            description: "Quantidade de créditos consumidos"
+          - name: credits_in_money
+            description: "Valor monetário equivalente dos créditos"
+          - name: check_in_datetime
+            description: "Data/hora do check-in"
+          - name: check_out_datetime
+            description: "Data/hora do check-out"
+          - name: check_in_latitude
+            description: "Latitude do check-in (geolocalização)"
+          - name: check_in_longitude
+            description: "Longitude do check-in (geolocalização)"
+          - name: is_cancelled
+            description: "Flag de cancelamento"
+          - name: is_no_show
+            description: "Flag de não comparecimento"
+          - name: is_future
+            description: "Flag de reserva futura"
+          - name: app_type
+            description: "Canal de origem (web, ios, android, api)"
+          - name: created_at
+            description: "Timestamp de criação do registro"
+          - name: updated_at
+            description: "Timestamp da última atualização"
+
+      - name: spaces
+        description: "Espaços de coworking parceiros da Woba"
+        columns:
+          - name: space_id
+            description: "PK — Identificador único do espaço"
+          - name: space_name
+            description: "Nome do espaço"
+          - name: vanity_name
+            description: "Slug para URL"
+          - name: country
+            description: "País"
+          - name: city
+            description: "Cidade"
+          - name: state
+            description: "UF"
+          - name: neighborhood
+            description: "Bairro"
+          - name: address
+            description: "Endereço completo"
+          - name: latitude
+            description: "Latitude do espaço"
+          - name: longitude
+            description: "Longitude do espaço"
+          - name: timezone
+            description: "Timezone do espaço"
+          - name: space_type
+            description: "Tipo do espaço (Coworking, Business Center, etc.)"
+          - name: category
+            description: "Categoria (Premium, Standard, Basic, Executive)"
+          - name: level
+            description: "Nível numérico do espaço (1-5)"
+          - name: tier
+            description: "Tier do espaço (Platinum, Gold, Silver, Bronze)"
+          - name: total_seats
+            description: "Total de assentos"
+          - name: available_seats
+            description: "Assentos disponíveis"
+          - name: total_private_rooms
+            description: "Total de salas privativas"
+          - name: group_id
+            description: "FK — Grupo/rede a que pertence"
+          - name: is_active
+            description: "Flag de espaço ativo"
+          - name: created_at
+            description: "Timestamp de criação"
+          - name: updated_at
+            description: "Timestamp da última atualização"
+
+      - name: companies
+        description: "Empresas B2B clientes da Woba"
+        columns:
+          - name: company_id
+            description: "PK — Identificador único da empresa"
+          - name: company_name
+            description: "Razão social / nome da empresa"
+          - name: industry
+            description: "Setor de atuação"
+          - name: employee_count
+            description: "Número de colaboradores"
+          - name: is_active
+            description: "Flag de empresa ativa"
+          - name: created_at
+            description: "Timestamp de criação"
+          - name: updated_at
+            description: "Timestamp da última atualização"
+
+      - name: plans
+        description: "Planos de assinatura disponíveis na plataforma"
+        columns:
+          - name: plan_id
+            description: "PK — Identificador único do plano"
+          - name: plan_name
+            description: "Nome do plano"
+          - name: plan_type
+            description: "Tipo do plano (Flex, Business, Enterprise, Starter, Scale)"
+          - name: monthly_credits
+            description: "Créditos mensais incluídos"
+          - name: plan_value
+            description: "Valor mensal do plano em R$"
+          - name: is_active
+            description: "Flag de plano ativo"
+          - name: created_at
+            description: "Timestamp de criação"
+          - name: updated_at
+            description: "Timestamp da última atualização"
+
+      - name: users
+        description: "Colaboradores das empresas que utilizam a plataforma"
+        columns:
+          - name: user_id
+            description: "PK — Identificador único do usuário"
+          - name: company_id
+            description: "FK — Empresa do usuário"
+          - name: user_name
+            description: "Nome completo"
+          - name: email
+            description: "Email do usuário"
+          - name: role
+            description: "Cargo (Employee, Manager, Director, C-Level, Intern, Contractor)"
+          - name: is_active
+            description: "Flag de usuário ativo"
+          - name: created_at
+            description: "Timestamp de criação"
+          - name: updated_at
+            description: "Timestamp da última atualização"
+
+      - name: booking_types
+        description: "Tipos de reserva disponíveis na plataforma"
+        columns:
+          - name: booking_type_id
+            description: "PK — Identificador do tipo"
+          - name: type_name
+            description: "Nome do tipo (Hot Desk, Private Room, Meeting Room, etc.)"
+          - name: type_description
+            description: "Descrição do tipo"
+          - name: is_active
+            description: "Flag de tipo ativo"
+
+      - name: booking_statuses
+        description: "Status possíveis de uma reserva"
+        columns:
+          - name: status_id
+            description: "PK — Identificador do status"
+          - name: status_name
+            description: "Nome do status (Pending, Confirmed, Completed, Cancelled, No Show, Expired)"
+          - name: status_description
+            description: "Descrição do status"
+          - name: is_terminal
+            description: "Flag indicando se é um status terminal (sem transição posterior)"
+
+      - name: groups
+        description: "Grupos ou redes de espaços de coworking"
+        columns:
+          - name: group_id
+            description: "PK — Identificador do grupo"
+          - name: group_name
+            description: "Nome do grupo"
+          - name: group_description
+            description: "Descrição do grupo"
+          - name: is_active
+            description: "Flag de grupo ativo"
+          - name: created_at
+            description: "Timestamp de criação"
+          - name: updated_at
+            description: "Timestamp da última atualização"
+
+      - name: booking_reasons
+        description: "Motivos de reserva informados pelo usuário"
+        columns:
+          - name: reason_id
+            description: "PK — Identificador do motivo"
+          - name: reason_name
+            description: "Nome do motivo (Focus Work, Team Meeting, Client Meeting, etc.)"
+          - name: reason_description
+            description: "Descrição do motivo"
+
+      - name: packages
+        description: "Pacotes adicionais de créditos vinculados a planos"
+        columns:
+          - name: package_id
+            description: "PK — Identificador do pacote"
+          - name: plan_id
+            description: "FK — Plano associado"
+          - name: package_name
+            description: "Nome do pacote"
+          - name: credits_included
+            description: "Créditos incluídos no pacote"
+          - name: price
+            description: "Preço do pacote em R$"
+          - name: is_active
+            description: "Flag de pacote ativo"
+          - name: created_at
+            description: "Timestamp de criação"
+          - name: updated_at
+            description: "Timestamp da última atualização"

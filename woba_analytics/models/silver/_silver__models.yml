@@ -1,0 +1,480 @@
+version: 2
+
+models:
+  - name: pre_dim_spaces
+    description: "Silver — Preparação da dimensão espaços. Limpeza, dedup, coalesce e hash SCD2 (tier, category, seats, level)"
+    columns:
+      - name: spc_id_space
+        description: "PK — Identificador natural do espaço"
+        tests:
+          - unique
+          - not_null
+      - name: spc_no_space
+        description: "Nome do espaço"
+        tests:
+          - not_null
+      - name: spc_no_vanity
+        description: "Slug URL do espaço"
+      - name: spc_no_country
+        description: "País do espaço"
+        tests:
+          - not_null
+      - name: spc_no_city
+        description: "Cidade do espaço"
+        tests:
+          - not_null
+      - name: spc_sg_state
+        description: "UF do espaço"
+        tests:
+          - not_null
+      - name: spc_no_neighborhood
+        description: "Bairro do espaço"
+      - name: spc_ds_address
+        description: "Endereço completo"
+      - name: spc_vl_latitude
+        description: "Latitude do espaço"
+      - name: spc_vl_longitude
+        description: "Longitude do espaço"
+      - name: spc_no_timezone
+        description: "Timezone"
+      - name: spc_no_type
+        description: "Tipo do espaço"
+        tests:
+          - accepted_values:
+              values:
+                [
+                  "Coworking",
+                  "Business Center",
+                  "Creative Hub",
+                  "Tech Hub",
+                  "Hybrid Office",
+                  '{{ var("nao_inf") }}',
+                ]
+      - name: spc_no_category
+        description: "Categoria do espaço"
+        tests:
+          - accepted_values:
+              values:
+                [
+                  "Premium",
+                  "Standard",
+                  "Basic",
+                  "Executive",
+                  '{{ var("nao_inf") }}',
+                ]
+      - name: spc_qt_level
+        description: "Nível numérico (1-5)"
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 5
+      - name: spc_no_tier
+        description: "Tier do espaço"
+        tests:
+          - accepted_values:
+              values:
+                ["Platinum", "Gold", "Silver", "Bronze", '{{ var("nao_inf") }}']
+      - name: spc_qt_total_seat
+        description: "Total de assentos"
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 10000
+      - name: spc_qt_avail_seat
+        description: "Assentos disponíveis"
+      - name: spc_qt_private_room
+        description: "Total de salas privativas"
+      - name: spc_id_group
+        description: "FK — Grupo/rede do espaço"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('pre_dim_groups')
+              field: grp_id_group
+      - name: spc_in_active
+        description: "Flag ativo/inativo"
+        tests:
+          - not_null
+      - name: spc_dh_creation
+        description: "Timestamp de criação"
+      - name: spc_dh_update
+        description: "Timestamp última atualização"
+
+
+  - name: pre_dim_companies
+    description: "Silver — Preparação da dimensão empresas. Limpeza, dedup, coalesce e hash SCD2 (industry, employee_count)"
+    columns:
+      - name: comp_id_company
+        description: "PK — Identificador natural da empresa"
+        tests:
+          - unique
+          - not_null
+      - name: comp_no_company
+        description: "Nome da empresa"
+        tests:
+          - not_null
+      - name: comp_no_industry
+        description: "Setor de atuação"
+        tests:
+          - not_null
+      - name: comp_qt_employee
+        description: "Quantidade de colaboradores"
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 100000
+      - name: comp_in_active
+        description: "Flag ativo/inativo"
+        tests:
+          - not_null
+      - name: comp_dh_creation
+        description: "Timestamp de criação"
+      - name: comp_dh_update
+        description: "Timestamp última atualização"
+
+
+  - name: pre_dim_plans
+    description: "Silver — Preparação da dimensão planos. Limpeza, dedup, coalesce. SCD1 (sobrescreve)"
+    columns:
+      - name: pln_id_plan
+        description: "PK — Identificador natural do plano"
+        tests:
+          - unique
+          - not_null
+      - name: pln_no_plan
+        description: "Nome do plano"
+        tests:
+          - not_null
+      - name: pln_no_type
+        description: "Tipo do plano"
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                [
+                  "Flex",
+                  "Business",
+                  "Enterprise",
+                  "Starter",
+                  "Scale",
+                  '{{ var("nao_inf") }}',
+                ]
+      - name: pln_qt_monthly_credit
+        description: "Créditos mensais incluídos"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 100000
+      - name: pln_vl_plan
+        description: "Valor mensal do plano em R$"
+        tests:
+          - not_null
+      - name: pln_in_active
+        description: "Flag ativo/inativo"
+        tests:
+          - not_null
+      - name: pln_dh_creation
+        description: "Timestamp de criação"
+      - name: pln_dh_update
+        description: "Timestamp última atualização"
+
+  - name: pre_dim_users
+    description: "Silver — Preparação da dimensão usuários. Limpeza, dedup, coalesce. SCD1"
+    columns:
+      - name: usr_id_user
+        description: "PK — Identificador natural do usuário"
+        tests:
+          - unique
+          - not_null
+      - name: usr_id_company
+        description: "FK — Empresa do usuário"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('pre_dim_companies')
+              field: comp_id_company
+      - name: usr_no_user
+        description: "Nome completo do usuário"
+        tests:
+          - not_null
+      - name: usr_ds_email
+        description: "Email do usuário (lowercase)"
+        tests:
+          - not_null
+          - unique
+      - name: usr_no_role
+        description: "Cargo do usuário"
+        tests:
+          - accepted_values:
+              values:
+                [
+                  "Employee",
+                  "Manager",
+                  "Director",
+                  "C-Level",
+                  "Intern",
+                  "Contractor",
+                  '{{ var("nao_inf") }}',
+                ]
+      - name: usr_in_active
+        description: "Flag ativo/inativo"
+        tests:
+          - not_null
+      - name: usr_dh_creation
+        description: "Timestamp de criação"
+      - name: usr_dh_update
+        description: "Timestamp última atualização"
+
+  - name: pre_dim_booking_types
+    description: "Silver — Preparação da dimensão tipos de reserva. Limpeza e dedup. SCD0 (estática)"
+    columns:
+      - name: bkt_id_booking_type
+        description: "PK — Identificador do tipo de reserva"
+        tests:
+          - unique
+          - not_null
+      - name: bkt_no_type
+        description: "Nome do tipo"
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                [
+                  "Hot Desk",
+                  "Private Room",
+                  "Meeting Room",
+                  "Day Use",
+                  "Dedicated Desk",
+                  "Event Space",
+                  '{{ var("nao_inf") }}',
+                ]
+      - name: bkt_ds_type
+        description: "Descrição do tipo"
+      - name: bkt_in_active
+        description: "Flag ativo/inativo"
+        tests:
+          - not_null
+
+  - name: pre_dim_booking_statuses
+    description: "Silver — Preparação da dimensão status de reserva. Limpeza e dedup. SCD0 (estática)"
+    columns:
+      - name: bks_id_status
+        description: "PK — Identificador do status"
+        tests:
+          - unique
+          - not_null
+      - name: bks_no_status
+        description: "Nome do status"
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                [
+                  "Pending",
+                  "Confirmed",
+                  "Completed",
+                  "Cancelled",
+                  "No Show",
+                  "Expired",
+                  '{{ var("nao_inf") }}',
+                ]
+      - name: bks_ds_status
+        description: "Descrição do status"
+      - name: bks_in_terminal
+        description: "Flag indicando status terminal"
+        tests:
+          - not_null
+
+  - name: pre_dim_groups
+    description: "Silver — Preparação da dimensão grupos/redes de escritórios. Limpeza e dedup. SCD1"
+    columns:
+      - name: grp_id_group
+        description: "PK — Identificador do grupo"
+        tests:
+          - unique
+          - not_null
+      - name: grp_no_group
+        description: "Nome do grupo"
+        tests:
+          - not_null
+      - name: grp_ds_group
+        description: "Descrição do grupo"
+      - name: grp_in_active
+        description: "Flag ativo/inativo"
+        tests:
+          - not_null
+      - name: grp_dh_creation
+        description: "Timestamp de criação"
+      - name: grp_dh_update
+        description: "Timestamp última atualização"
+
+  - name: pre_dim_booking_reasons
+    description: "Silver — Preparação da dimensão motivos de reserva. Limpeza e dedup. SCD0 (estática)"
+    columns:
+      - name: bkr_id_reason
+        description: "PK — Identificador do motivo"
+        tests:
+          - unique
+          - not_null
+      - name: bkr_no_reason
+        description: "Nome do motivo"
+        tests:
+          - not_null
+      - name: bkr_ds_reason
+        description: "Descrição do motivo"
+
+  - name: pre_dim_packages
+    description: "Silver — Preparação da dimensão pacotes adicionais de créditos. Limpeza e dedup. SCD1"
+    columns:
+      - name: pkg_id_package
+        description: "PK — Identificador do pacote"
+        tests:
+          - unique
+          - not_null
+      - name: pkg_id_plan
+        description: "FK — Plano associado"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('pre_dim_plans')
+              field: pln_id_plan
+      - name: pkg_no_package
+        description: "Nome do pacote"
+        tests:
+          - not_null
+      - name: pkg_qt_credit
+        description: "Créditos incluídos"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 100000
+      - name: pkg_vl_price
+        description: "Preço do pacote em R$"
+        tests:
+          - not_null
+      - name: pkg_in_active
+        description: "Flag ativo/inativo"
+        tests:
+          - not_null
+      - name: pkg_dh_creation
+        description: "Timestamp de criação"
+      - name: pkg_dh_update
+        description: "Timestamp última atualização"
+
+  - name: pre_fct_bookings
+    description: "Silver — Preparação da fato reservas. Limpeza, dedup, coalesce, métricas derivadas (duração em horas, data booking)"
+    columns:
+      - name: bkg_id_booking
+        description: "PK — Identificador natural da reserva"
+        tests:
+          - unique
+          - not_null
+      - name: bkg_id_date
+        description: "FK — Date ID no formato YYYYMMDD"
+        tests:
+          - not_null
+      - name: bkg_id_space
+        description: "FK — Espaço"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('pre_dim_spaces')
+              field: spc_id_space
+      - name: bkg_id_user
+        description: "FK — Usuário"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('pre_dim_users')
+              field: usr_id_user
+      - name: bkg_id_company
+        description: "FK — Empresa"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('pre_dim_companies')
+              field: comp_id_company
+      - name: bkg_id_group
+        description: "FK — Grupo"
+        tests:
+          - not_null
+      - name: bkg_id_plan
+        description: "FK — Plano"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('pre_dim_plans')
+              field: pln_id_plan
+      - name: bkg_id_booking_type
+        description: "FK — Tipo de reserva"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('pre_dim_booking_types')
+              field: bkt_id_booking_type
+      - name: bkg_id_status
+        description: "FK — Status da reserva"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('pre_dim_booking_statuses')
+              field: bks_id_status
+      - name: bkg_id_reason
+        description: "FK — Motivo da reserva"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('pre_dim_booking_reasons')
+              field: bkr_id_reason
+      - name: bkg_qt_credit
+        description: "Créditos consumidos"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 10000
+      - name: bkg_vl_credit_money
+        description: "Valor monetário dos créditos"
+        tests:
+          - not_null
+      - name: bkg_dh_check_in
+        description: "Timestamp do check-in"
+      - name: bkg_dh_check_out
+        description: "Timestamp do check-out"
+      - name: bkg_vl_check_in_lat
+        description: "Latitude do check-in"
+      - name: bkg_vl_check_in_lon
+        description: "Longitude do check-in"
+      - name: bkg_in_cancelled
+        description: "Flag de cancelamento"
+        tests:
+          - not_null
+      - name: bkg_in_no_show
+        description: "Flag de no-show"
+        tests:
+          - not_null
+      - name: bkg_in_future
+        description: "Flag de reserva futura"
+        tests:
+          - not_null
+      - name: bkg_no_app_type
+        description: "Canal de origem"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["web", "ios", "android", "api", "unknown"]
+      - name: bkg_dh_creation
+        description: "Timestamp de criação"
+      - name: bkg_dh_update
+        description: "Timestamp última atualização"
+      - name: bkg_qt_duration_hour
+        description: "Duração da reserva em horas (calculada)"
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 24
+              row_condition: "bkg_qt_duration_hour is not null"
+      - name: bkg_dt_booking
+        description: "Data da reserva (derivada do date_id)"

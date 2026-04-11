@@ -1,0 +1,50 @@
+name: "CI - dbt Quality Gate"
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: '3.11'
+
+jobs:
+  dbt-quality-gate:
+    name: "dbt Build and Test"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Setup Python"
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: 'pip'
+
+      - name: "Install dependencies"
+        run: pip install dbt-core dbt-duckdb faker duckdb
+
+      - name: "Generate synthetic data"
+        run: python scripts/seed_generator.py
+
+      - name: "dbt deps"
+        working-directory: woba_analytics
+        run: dbt deps
+
+      - name: "dbt compile"
+        working-directory: woba_analytics
+        run: dbt compile --profiles-dir .
+
+      - name: "dbt run"
+        working-directory: woba_analytics
+        run: dbt run --profiles-dir .
+
+      - name: "dbt test"
+        working-directory: woba_analytics
+        run: dbt test --profiles-dir .

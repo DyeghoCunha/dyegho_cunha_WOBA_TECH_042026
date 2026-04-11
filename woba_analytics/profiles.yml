@@ -1,0 +1,29 @@
+woba_analytics:
+  target: dev
+
+  outputs:
+    dev:
+      type: duckdb
+      path: '../data/generated/woba_analytics.duckdb'
+      schema: main
+      threads: 4
+
+    # Configuração de produção para AWS Athena + Iceberg
+    # Descomente e configure as variáveis de ambiente para uso em produção
+    # prod:
+    #   type: athena
+    #   s3_staging_dir: "s3://woba-dbt-staging/athena-results/"
+    #   s3_data_dir: "s3://woba-data-lake/"
+    #   s3_data_naming: "schema_table_unique"
+    #   region_name: "us-east-1"
+    #   database: "woba_analytics"
+    #   schema: "gold"
+    #   threads: 4
+    #   table_type: "iceberg"
+    #   aws_profile_name: "woba-prod"
+    #
+    #   # Configurações Iceberg
+    #   lf_tags_config:
+    #     enabled: true
+    #   seed_s3_upload_args:
+    #     ACL: bucket-owner-full-control
