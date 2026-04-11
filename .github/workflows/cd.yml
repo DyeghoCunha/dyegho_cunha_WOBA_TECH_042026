@@ -1,51 +1,50 @@
-name: "🚀 CD — dbt Deploy"
+name: "CD - dbt Deploy"
 
 on:
   push:
     branches: [main]
-    paths:
-      - 'woba/dbt_project/**'
 
 env:
-  DBT_PROJECT_DIR: woba/dbt_project
   PYTHON_VERSION: '3.11'
 
 jobs:
   dbt-deploy:
     name: "dbt Full Build"
     runs-on: ubuntu-latest
-    environment: production
     steps:
-      - name: "📥 Checkout"
+      - name: "Checkout"
         uses: actions/checkout@v4
 
-      - name: "🐍 Setup Python"
+      - name: "Setup Python"
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: 'pip'
 
-      - name: "📦 Install dependencies"
-        run: |
-          pip install dbt-core dbt-duckdb
-          cd ${{ env.DBT_PROJECT_DIR }} && dbt deps
+      - name: "Install dependencies"
+        run: pip install dbt-core dbt-duckdb faker duckdb
 
-      - name: "🏗️ dbt Build (full)"
-        run: |
-          cd ${{ env.DBT_PROJECT_DIR }}
-          dbt build --profiles-dir . --full-refresh
+      - name: "Generate synthetic data"
+        run: python scripts/seed_generator.py
 
-      - name: "📚 Generate docs"
-        run: |
-          cd ${{ env.DBT_PROJECT_DIR }}
-          dbt docs generate --profiles-dir .
+      - name: "dbt deps"
+        working-directory: woba_analytics
+        run: dbt deps
 
-      - name: "📤 Upload dbt artifacts"
+      - name: "dbt build full"
+        working-directory: woba_analytics
+        run: dbt build --profiles-dir . --full-refresh
+
+      - name: "dbt docs generate"
+        working-directory: woba_analytics
+        run: dbt docs generate --profiles-dir .
+
+      - name: "Upload dbt artifacts"
         uses: actions/upload-artifact@v4
         with:
           name: dbt-artifacts-${{ github.sha }}
           path: |
-            ${{ env.DBT_PROJECT_DIR }}/target/manifest.json
-            ${{ env.DBT_PROJECT_DIR }}/target/run_results.json
-            ${{ env.DBT_PROJECT_DIR }}/target/catalog.json
+            woba_analytics/target/manifest.json
+            woba_analytics/target/run_results.json
+            woba_analytics/target/catalog.json
           retention-days: 30

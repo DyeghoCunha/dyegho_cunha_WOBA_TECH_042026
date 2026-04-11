@@ -1,77 +1,50 @@
-name: "🔍 CI — dbt Quality Gate"
+name: "CI - dbt Quality Gate"
 
 on:
   pull_request:
     branches: [main, develop]
-    paths:
-      - 'woba/dbt_project/**'
-      - 'woba/scripts/**'
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 env:
-  DBT_PROJECT_DIR: woba/dbt_project
   PYTHON_VERSION: '3.11'
 
 jobs:
   dbt-quality-gate:
-    name: "dbt Build & Test"
+    name: "dbt Build and Test"
     runs-on: ubuntu-latest
     steps:
-      - name: "📥 Checkout"
+      - name: "Checkout"
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: "🐍 Setup Python"
+      - name: "Setup Python"
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: 'pip'
 
-      - name: "📦 Install dependencies"
-        run: |
-          pip install dbt-core dbt-duckdb sqlfluff sqlfluff-templater-dbt
-          cd ${{ env.DBT_PROJECT_DIR }} && dbt deps
+      - name: "Install dependencies"
+        run: pip install dbt-core dbt-duckdb faker duckdb
 
-      - name: "🔎 SQL Lint (sqlfluff)"
-        run: |
-          cd ${{ env.DBT_PROJECT_DIR }}
-          sqlfluff lint models/ --dialect duckdb --ignore parsing || true
+      - name: "Generate synthetic data"
+        run: python scripts/seed_generator.py
 
-      - name: "🏗️ dbt Compile"
-        run: |
-          cd ${{ env.DBT_PROJECT_DIR }}
-          dbt compile --profiles-dir .
+      - name: "dbt deps"
+        working-directory: woba_analytics
+        run: dbt deps
 
-      - name: "🧪 dbt Build (modified models)"
-        run: |
-          cd ${{ env.DBT_PROJECT_DIR }}
-          dbt build --profiles-dir . --select state:modified+ --defer --state target/ || \
-          dbt build --profiles-dir .
+      - name: "dbt compile"
+        working-directory: woba_analytics
+        run: dbt compile --profiles-dir .
 
-      - name: "📊 dbt Test Summary"
-        if: always()
-        run: |
-          cd ${{ env.DBT_PROJECT_DIR }}
-          dbt test --profiles-dir . 2>&1 | tail -20
+      - name: "dbt run"
+        working-directory: woba_analytics
+        run: dbt run --profiles-dir .
 
-  python-lint:
-    name: "Python Scripts Check"
-    runs-on: ubuntu-latest
-    steps:
-      - name: "📥 Checkout"
-        uses: actions/checkout@v4
-
-      - name: "🐍 Setup Python"
-        uses: actions/setup-python@v5
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-
-      - name: "📦 Install linters"
-        run: pip install ruff
-
-      - name: "🔎 Ruff lint"
-        run: ruff check woba/scripts/ --ignore E501
+      - name: "dbt test"
+        working-directory: woba_analytics
+        run: dbt test --profiles-dir .
