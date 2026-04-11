@@ -1,0 +1,44 @@
+name: "woba_analytics"
+version: "1.0.0"
+config-version: 2
+
+profile: "woba_analytics"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  dbt_date_spine_start: "2023-01-01"
+  dbt_date_spine_end: "2026-12-31"
+  nao_inf: "'N/A'"
+
+models:
+  woba_analytics:
+    bronze:
+      +materialized: view
+      +schema: bronze
+      +tags: ["bronze", "staging"]
+    silver:
+      +materialized: table
+      +schema: silver
+      +tags: ["silver", "intermediate"]
+    gold:
+      +materialized: table
+      +schema: gold
+      +tags: ["gold", "marts"]
+
+seeds:
+  woba_analytics:
+    +schema: seeds
+
+snapshots:
+  woba_analytics:
+    +schema: snapshots
