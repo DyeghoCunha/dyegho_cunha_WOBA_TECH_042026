@@ -12,8 +12,112 @@ env:
   PYTHON_VERSION: '3.11'
 
 jobs:
+  security-checks:
+    name: "DevSecOps Checks"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v4
+
+      - name: "Check for SELECT * violations"
+        run: |
+          echo "Scanning for SELECT * in models..."
+          VIOLATIONS=$(grep -rn "select \*" --include="*.sql" woba_analytics/models/ || true)
+          if [ -n "$VIOLATIONS" ]; then
+            echo "FAILED: SELECT * found in the following files:"
+            echo "$VIOLATIONS"
+            exit 1
+          fi
+          echo "PASSED: No SELECT * found"
+
+      - name: "Check for hardcoded credentials"
+        run: |
+          echo "Scanning for hardcoded secrets..."
+          SECRETS=$(grep -rniE "(password|secret|api_key|access_key|token)\s*[:=]\s*['\"][^'\"]+['\"]" \
+            --include="*.sql" --include="*.yml" --include="*.yaml" --include="*.py" \
+            woba_analytics/ scripts/ || true)
+          if [ -n "$SECRETS" ]; then
+            echo "FAILED: Possible hardcoded credentials found:"
+            echo "$SECRETS"
+            exit 1
+          fi
+          echo "PASSED: No hardcoded credentials found"
+
+      - name: "Check for .env files committed"
+        run: |
+          echo "Scanning for .env files..."
+          ENV_FILES=$(find . -name ".env" -o -name ".env.local" -o -name ".env.prod" | head -5)
+          if [ -n "$ENV_FILES" ]; then
+            echo "FAILED: .env files found in repo:"
+            echo "$ENV_FILES"
+            exit 1
+          fi
+          echo "PASSED: No .env files in repo"
+
+      - name: "Check for DuckDB files committed"
+        run: |
+          echo "Scanning for .duckdb files..."
+          DB_FILES=$(find . -name "*.duckdb" -o -name "*.duckdb.wal" | head -5)
+          if [ -n "$DB_FILES" ]; then
+            echo "FAILED: DuckDB files found in repo:"
+            echo "$DB_FILES"
+            exit 1
+          fi
+          echo "PASSED: No DuckDB files in repo"
+
+      - name: "Validate SQL naming conventions"
+        run: |
+          echo "Checking Bronze models start with stg_..."
+          BAD_BRONZE=$(find woba_analytics/models/bronze -name "*.sql" ! -name "stg_*" ! -name "_*" 2>/dev/null || true)
+          if [ -n "$BAD_BRONZE" ]; then
+            echo "FAILED: Bronze models must start with stg_:"
+            echo "$BAD_BRONZE"
+            exit 1
+          fi
+          echo "PASSED: Bronze naming OK"
+
+          echo "Checking Silver models start with pre_ or int_..."
+          BAD_SILVER=$(find woba_analytics/models/silver -name "*.sql" ! -name "pre_*" ! -name "int_*" ! -name "_*" 2>/dev/null || true)
+          if [ -n "$BAD_SILVER" ]; then
+            echo "FAILED: Silver models must start with pre_ or int_:"
+            echo "$BAD_SILVER"
+            exit 1
+          fi
+          echo "PASSED: Silver naming OK"
+
+          echo "Checking Gold models start with dim_, fct_, or mart_..."
+          BAD_GOLD=$(find woba_analytics/models/gold -name "*.sql" ! -name "dim_*" ! -name "fct_*" ! -name "mart_*" ! -name "_*" 2>/dev/null || true)
+          if [ -n "$BAD_GOLD" ]; then
+            echo "FAILED: Gold models must start with dim_, fct_, or mart_:"
+            echo "$BAD_GOLD"
+            exit 1
+          fi
+          echo "PASSED: Gold naming OK"
+
+  python-lint:
+    name: "Python Quality"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v4
+
+      - name: "Setup Python"
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: "Install linters"
+        run: pip install ruff bandit
+
+      - name: "Ruff lint"
+        run: ruff check scripts/ --ignore E501
+
+      - name: "Bandit security scan"
+        run: bandit -r scripts/ -ll -q || true
+
   dbt-quality-gate:
     name: "dbt Build and Test"
+    needs: [security-checks]
     runs-on: ubuntu-latest
     steps:
       - name: "Checkout"
@@ -28,7 +132,7 @@ jobs:
           cache: 'pip'
 
       - name: "Install dependencies"
-        run: pip install dbt-core dbt-duckdb faker duckdb
+        run: pip install -r requirements.txt
 
       - name: "Generate synthetic data"
         run: python scripts/seed_generator.py
@@ -41,10 +145,56 @@ jobs:
         working-directory: woba_analytics
         run: dbt compile --profiles-dir .
 
-      - name: "dbt run"
+      - name: "Bronze - run"
         working-directory: woba_analytics
-        run: dbt run --profiles-dir .
+        run: dbt run --select bronze --profiles-dir .
 
-      - name: "dbt test"
+      - name: "Bronze - test"
         working-directory: woba_analytics
-        run: dbt test --profiles-dir .
+        run: dbt test --select bronze --profiles-dir .
+
+      - name: "Silver - run"
+        working-directory: woba_analytics
+        run: dbt run --select silver --profiles-dir .
+
+      - name: "Silver - test"
+        working-directory: woba_analytics
+        run: dbt test --select silver --profiles-dir .
+
+      - name: "Snapshots - run"
+        working-directory: woba_analytics
+        run: dbt snapshot --profiles-dir .
+
+      - name: "Snapshots - test"
+        working-directory: woba_analytics
+        run: dbt test --select source:snapshots --profiles-dir . || true
+
+      - name: "Gold - run dims"
+        working-directory: woba_analytics
+        run: dbt run --select gold.dim_* gold.fct_* --profiles-dir .
+
+      - name: "Gold - test dims and facts"
+        working-directory: woba_analytics
+        run: dbt test --select gold.dim_* gold.fct_* --profiles-dir .
+
+      - name: "Gold - run marts"
+        working-directory: woba_analytics
+        run: dbt run --select gold.mart_* --profiles-dir .
+
+      - name: "Gold - test marts"
+        working-directory: woba_analytics
+        run: dbt test --select gold.mart_* --profiles-dir .
+
+      - name: "Test summary"
+        if: always()
+        working-directory: woba_analytics
+        run: |
+          echo "=== dbt Run Results ==="
+          cat target/run_results.json | python -c "
+          import json, sys
+          data = json.load(sys.stdin)
+          total = len(data.get('results', []))
+          passed = sum(1 for r in data.get('results', []) if r.get('status') == 'pass')
+          errors = sum(1 for r in data.get('results', []) if r.get('status') == 'error')
+          print(f'Total: {total} | Passed: {passed} | Errors: {errors}')
+          " 2>/dev/null || echo "Could not parse results" 

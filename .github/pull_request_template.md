@@ -1,8 +1,7 @@
-## 📋 Descrição
+##  Descrição
 
-<!-- Descreva as mudanças de forma clara. Referencie a issue: closes #XX -->
 
-## 🏷️ Tipo de Mudança
+##  Tipo de Mudança
 
 - [ ] `feat:` Nova feature / modelo
 - [ ] `fix:` Correção de bug
@@ -11,7 +10,7 @@
 - [ ] `chore:` Manutenção / configuração
 - [ ] `refactor:` Refatoração sem mudança de comportamento
 
-## ✅ Checklist
+##  Checklist
 
 ### dbt
 - [ ] `dbt compile` passa sem erros
@@ -29,6 +28,5 @@
 - [ ] README atualizado (se necessário)
 - [ ] Screenshots incluídos (se mudança visual)
 
-## 📸 Screenshots / Evidências
+##  Screenshots / Evidências
 
-<!-- Cole prints do dbt docs, lineage graph, ou resultados de query -->
