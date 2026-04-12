@@ -1,4 +1,4 @@
 dbt-core
 dbt-duckdb
 faker
-duckdb==1.2.1
+duckdb==1.4.3
