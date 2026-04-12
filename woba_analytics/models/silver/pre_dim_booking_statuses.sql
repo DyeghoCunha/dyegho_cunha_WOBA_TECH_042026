@@ -1,8 +1,9 @@
 {{ config(
   materialized = 'table',
   tags = ['silver', 'intermediate', 'dimension']
-) }}
+) }} 
 
+-- athena / iceberg (prod):-- table_type = 'iceberg',-- format = 'parquet' -- sem particionamento: volume baixo (~ 200 registros) 
 WITH source AS (
 
   SELECT
@@ -16,11 +17,11 @@ WITH source AS (
 cleaned AS (
   SELECT
     CAST(
-      status_id AS INTEGER
+      status_id AS bigint
     ) AS bks_id_status,
     COALESCE(TRIM(status_name), {{ var("nao_inf") }}) AS bks_no_status,
     COALESCE(TRIM(status_description), {{ var("nao_inf") }}) AS bks_ds_status,
-    COALESCE(CAST(is_terminal AS INTEGER), 0) AS bks_in_terminal
+    COALESCE(CAST(is_terminal AS bigint), 0) AS bks_in_terminal
   FROM
     source
 ),

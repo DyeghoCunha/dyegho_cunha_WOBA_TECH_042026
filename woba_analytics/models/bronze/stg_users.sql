@@ -5,10 +5,10 @@
 
 SELECT
     CAST(
-        user_id AS INTEGER
+        user_id AS bigint
     ) AS user_id,
     CAST(
-        company_id AS INTEGER
+        company_id AS bigint
     ) AS company_id,
     TRIM(user_name) AS user_name,
     TRIM(LOWER(email)) AS email,

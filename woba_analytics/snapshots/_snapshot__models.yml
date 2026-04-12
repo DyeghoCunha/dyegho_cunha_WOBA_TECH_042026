@@ -1,0 +1,41 @@
+version: 2
+
+snapshots:
+
+  - name: snp_dim_spaces
+    description: "Snapshot SCD Type 2 — Espacos de coworking. Rastreia mudancas em tier, category, seats, level, active"
+    columns:
+      - name: spc_id_space
+        description: "NK — Identificador natural do espaco"
+        tests:
+          - not_null
+      - name: dbt_valid_from
+        description: "SCD2 — Inicio da validade da versao"
+        tests:
+          - not_null
+      - name: dbt_valid_to
+        description: "SCD2 — Fim da validade (null=versao corrente)"
+      - name: dbt_scd_id
+        description: "Identificador unico da versao gerado pelo dbt"
+        tests:
+          - unique
+          - not_null
+
+  - name: snp_dim_companies
+    description: "Snapshot SCD Type 2 — Empresas B2B. Rastreia mudancas em industry, employee_count, active"
+    columns:
+      - name: comp_id_company
+        description: "NK — Identificador natural da empresa"
+        tests:
+          - not_null
+      - name: dbt_valid_from
+        description: "SCD2 — Inicio da validade da versao"
+        tests:
+          - not_null
+      - name: dbt_valid_to
+        description: "SCD2 — Fim da validade (null=versao corrente)"
+      - name: dbt_scd_id
+        description: "Identificador unico da versao gerado pelo dbt"
+        tests:
+          - unique
+          - not_null

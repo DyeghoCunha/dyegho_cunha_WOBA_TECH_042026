@@ -1,9 +1,9 @@
 {{ config(
   materialized = 'table',
   tags = ['silver', 'intermediate', 'dimension']
-) }}
-
-WITH source AS (
+) }} 
+-- athena / iceberg (prod):-- table_type = 'iceberg',-- format = 'parquet' -- sem particionamento: volume baixo (~ 200 registros) 
+  WITH source AS (
 
   SELECT
     plan_id,
@@ -20,13 +20,13 @@ WITH source AS (
 cleaned AS (
   SELECT
     CAST(
-      plan_id AS INTEGER
+      plan_id AS bigint
     ) AS pln_id_plan,
     COALESCE(TRIM(plan_name), {{ var("nao_inf") }}) AS pln_no_plan,
     COALESCE(TRIM(plan_type), {{ var("nao_inf") }}) AS pln_no_type,
-    COALESCE(CAST(monthly_credits AS INTEGER), 0) AS pln_qt_monthly_credit,
+    COALESCE(CAST(monthly_credits AS bigint), 0) AS pln_qt_monthly_credit,
     COALESCE(CAST(plan_value AS DECIMAL(12, 2)), 0.00) AS pln_vl_plan,
-    COALESCE(CAST(is_active AS INTEGER), 0) AS pln_in_active,
+    COALESCE(CAST(is_active AS bigint), 0) AS pln_in_active,
     CAST(
       created_at AS TIMESTAMP
     ) AS pln_dh_creation,

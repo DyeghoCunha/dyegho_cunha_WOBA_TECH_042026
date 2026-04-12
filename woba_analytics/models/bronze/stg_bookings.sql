@@ -5,37 +5,37 @@
 
 SELECT
     CAST(
-        booking_id AS INTEGER
+        booking_id AS bigint
     ) AS booking_id,
     CAST(
-        date_id AS INTEGER
+        date_id AS bigint
     ) AS date_id,
     CAST(
-        space_id AS INTEGER
+        space_id AS bigint
     ) AS space_id,
     CAST(
-        user_id AS INTEGER
+        user_id AS bigint
     ) AS user_id,
     CAST(
-        company_id AS INTEGER
+        company_id AS bigint
     ) AS company_id,
     CAST(
-        group_id AS INTEGER
+        group_id AS bigint
     ) AS group_id,
     CAST(
-        plan_id AS INTEGER
+        plan_id AS bigint
     ) AS plan_id,
     CAST(
-        booking_type_id AS INTEGER
+        booking_type_id AS bigint
     ) AS booking_type_id,
     CAST(
-        status_id AS INTEGER
+        status_id AS bigint
     ) AS status_id,
     CAST(
-        reason_id AS INTEGER
+        reason_id AS bigint
     ) AS reason_id,
     CAST(
-        credits AS INTEGER
+        credits AS bigint
     ) AS credits,
     CAST(credits_in_money AS DECIMAL(12, 2)) AS credits_in_money,
     CAST(

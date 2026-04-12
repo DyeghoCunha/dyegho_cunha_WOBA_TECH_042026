@@ -5,7 +5,7 @@
 
 SELECT
     CAST(
-        reason_id AS INTEGER
+        reason_id AS bigint
     ) AS reason_id,
     TRIM(reason_name) AS reason_name,
     TRIM(reason_description) AS reason_description

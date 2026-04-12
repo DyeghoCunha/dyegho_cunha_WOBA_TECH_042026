@@ -28,7 +28,7 @@ O projeto segue a **arquitetura Medallion** (Bronze → Silver → Gold), alinha
 
 ---
 
-## 📁 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 woba/

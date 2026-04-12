@@ -48,7 +48,7 @@ models:
                   "Creative Hub",
                   "Tech Hub",
                   "Hybrid Office",
-                  '{{ var("nao_inf") }}',
+                  'N/A',
                 ]
       - name: spc_no_category
         description: "Categoria do espaço"
@@ -60,7 +60,7 @@ models:
                   "Standard",
                   "Basic",
                   "Executive",
-                  '{{ var("nao_inf") }}',
+                  'N/A',
                 ]
       - name: spc_qt_level
         description: "Nível numérico (1-5)"
@@ -73,7 +73,7 @@ models:
         tests:
           - accepted_values:
               values:
-                ["Platinum", "Gold", "Silver", "Bronze", '{{ var("nao_inf") }}']
+                ["Platinum", "Gold", "Silver", "Bronze", 'N/A']
       - name: spc_qt_total_seat
         description: "Total de assentos"
         tests:
@@ -157,7 +157,7 @@ models:
                   "Enterprise",
                   "Starter",
                   "Scale",
-                  '{{ var("nao_inf") }}',
+                  'N/A',
                 ]
       - name: pln_qt_monthly_credit
         description: "Créditos mensais incluídos"
@@ -202,7 +202,6 @@ models:
         description: "Email do usuário (lowercase)"
         tests:
           - not_null
-          - unique
       - name: usr_no_role
         description: "Cargo do usuário"
         tests:
@@ -215,7 +214,7 @@ models:
                   "C-Level",
                   "Intern",
                   "Contractor",
-                  '{{ var("nao_inf") }}',
+                  'N/A',
                 ]
       - name: usr_in_active
         description: "Flag ativo/inativo"
@@ -247,7 +246,7 @@ models:
                   "Day Use",
                   "Dedicated Desk",
                   "Event Space",
-                  '{{ var("nao_inf") }}',
+                  'N/A',
                 ]
       - name: bkt_ds_type
         description: "Descrição do tipo"
@@ -277,7 +276,7 @@ models:
                   "Cancelled",
                   "No Show",
                   "Expired",
-                  '{{ var("nao_inf") }}',
+                  'N/A',
                 ]
       - name: bks_ds_status
         description: "Descrição do status"

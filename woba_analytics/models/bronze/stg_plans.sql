@@ -5,12 +5,12 @@
 
 SELECT
     CAST(
-        plan_id AS INTEGER
+        plan_id AS bigint
     ) AS plan_id,
     TRIM(plan_name) AS plan_name,
     TRIM(plan_type) AS plan_type,
     CAST(
-        monthly_credits AS INTEGER
+        monthly_credits AS bigint
     ) AS monthly_credits,
     CAST(plan_value AS DECIMAL(12, 2)) AS plan_value,
     CAST(

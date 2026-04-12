@@ -1,9 +1,9 @@
 {{ config(
   materialized = 'table',
   tags = ['silver', 'intermediate', 'dimension']
-) }}
-
-WITH source AS (
+) }} 
+-- athena / iceberg (prod):-- table_type = 'iceberg',-- format = 'parquet' -- sem particionamento: volume baixo (~ 200 registros) 
+  WITH source AS (
 
   SELECT
     company_id,
@@ -19,12 +19,12 @@ WITH source AS (
 cleaned AS (
   SELECT
     CAST(
-      company_id AS INTEGER
+      company_id AS bigint
     ) AS comp_id_company,
     COALESCE(TRIM(company_name), {{ var("nao_inf") }}) AS comp_no_company,
     COALESCE(TRIM(industry), {{ var("nao_inf") }}) AS comp_no_industry,
-    COALESCE(CAST(employee_count AS INTEGER), 0) AS comp_qt_employee,
-    COALESCE(CAST(is_active AS INTEGER), 0) AS comp_in_active,
+    COALESCE(CAST(employee_count AS bigint), 0) AS comp_qt_employee,
+    COALESCE(CAST(is_active AS bigint), 0) AS comp_in_active,
     CAST(
       created_at AS TIMESTAMP
     ) AS comp_dh_creation,

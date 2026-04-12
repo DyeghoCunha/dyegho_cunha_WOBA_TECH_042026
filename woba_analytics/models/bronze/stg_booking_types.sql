@@ -5,7 +5,7 @@
 
 SELECT
   CAST(
-    booking_type_id AS INTEGER
+    booking_type_id AS bigint
   ) AS booking_type_id,
   TRIM(type_name) AS type_name,
   TRIM(type_description) AS type_description,

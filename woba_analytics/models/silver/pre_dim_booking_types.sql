@@ -1,9 +1,8 @@
 {{ config(
   materialized = 'table',
   tags = ['silver', 'intermediate', 'dimension']
-) }}
-
-WITH source AS (
+) }} -- athena / iceberg (prod):-- table_type = 'iceberg',-- format = 'parquet' -- sem particionamento: volume baixo (~ 200 registros)
+   WITH source AS (
 
   SELECT
     booking_type_id,
@@ -16,11 +15,11 @@ WITH source AS (
 cleaned AS (
   SELECT
     CAST(
-      booking_type_id AS INTEGER
+      booking_type_id AS bigint
     ) AS bkt_id_booking_type,
     COALESCE(TRIM(type_name), {{ var("nao_inf") }}) AS bkt_no_type,
     COALESCE(TRIM(type_description), {{ var("nao_inf") }}) AS bkt_ds_type,
-    COALESCE(CAST(is_active AS INTEGER), 0) AS bkt_in_active
+    COALESCE(CAST(is_active AS bigint), 0) AS bkt_in_active
   FROM
     source
 ),

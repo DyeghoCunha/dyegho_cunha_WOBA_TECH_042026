@@ -1,0 +1,489 @@
+version: 2
+
+models:
+
+  - name: dim_date
+    description: "Gold — Dimensão calendário. Date spine de 2023 a 2027 com atributos temporais"
+    columns:
+      - name: dat_sk
+        description: "SK — Surrogate key da data"
+        tests:
+          - unique
+          - not_null
+      - name: dat_id_date
+        description: "NK — Date ID formato YYYYMMDD"
+        tests:
+          - unique
+          - not_null
+      - name: dat_dt_date
+        description: "Data no formato DATE"
+        tests:
+          - unique
+          - not_null
+      - name: dat_aa_year
+        description: "Ano"
+        tests:
+          - not_null
+      - name: dat_mm_month
+        description: "Mes (1-12)"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 12
+      - name: dat_dd_day
+        description: "Dia (1-31)"
+        tests:
+          - not_null
+      - name: dat_qt_quarter
+        description: "Trimestre (1-4)"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 4
+      - name: dat_qt_day_of_week
+        description: "Dia da semana (0=domingo, 6=sabado)"
+        tests:
+          - not_null
+      - name: dat_qt_week_of_year
+        description: "Semana do ano"
+        tests:
+          - not_null
+      - name: dat_qt_day_of_year
+        description: "Dia do ano"
+        tests:
+          - not_null
+      - name: dat_no_month_name
+        description: "Nome do mes por extenso"
+        tests:
+          - not_null
+      - name: dat_no_day_name
+        description: "Nome do dia por extenso"
+        tests:
+          - not_null
+      - name: dat_no_year_month
+        description: "Ano-mes formato YYYY-MM"
+        tests:
+          - not_null
+      - name: dat_in_weekday
+        description: "Indicador dia util (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      - name: dat_in_first_day_month
+        description: "Indicador primeiro dia do mes"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      - name: dat_in_last_day_month
+        description: "Indicador ultimo dia do mes"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+
+  - name: dim_spaces
+    description: "Gold — Dimensao espacos de coworking. SCD Type 2 via snapshot (tier, category, seats, level)"
+    columns:
+      - name: spc_sk
+        description: "SK — Surrogate key (space_id + valid_from)"
+        tests:
+          - unique
+          - not_null
+      - name: spc_id_space
+        description: "NK — Identificador natural do espaco"
+        tests:
+          - not_null
+      - name: spc_no_space
+        description: "Nome do espaco"
+        tests:
+          - not_null
+      - name: spc_no_city
+        description: "Cidade"
+        tests:
+          - not_null
+      - name: spc_sg_state
+        description: "UF"
+        tests:
+          - not_null
+      - name: spc_no_type
+        description: "Tipo do espaco"
+      - name: spc_no_category
+        description: "Categoria"
+      - name: spc_no_tier
+        description: "Tier"
+      - name: spc_qt_total_seat
+        description: "Total de assentos"
+      - name: spc_qt_avail_seat
+        description: "Assentos disponiveis"
+      - name: spc_qt_private_room
+        description: "Salas privativas"
+      - name: spc_id_group
+        description: "FK — Grupo do espaco"
+        tests:
+          - not_null
+      - name: spc_in_active
+        description: "Indicador ativo (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      - name: spc_dh_valid_from
+        description: "SCD2 — Inicio da validade"
+        tests:
+          - not_null
+      - name: spc_dh_valid_to
+        description: "SCD2 — Fim da validade (null=corrente)"
+      - name: spc_in_current
+        description: "SCD2 — Indicador versao corrente (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+
+  - name: dim_companies
+    description: "Gold — Dimensao empresas B2B. SCD Type 2 via snapshot (industry, employee_count)"
+    columns:
+      - name: comp_sk
+        description: "SK — Surrogate key (company_id + valid_from)"
+        tests:
+          - unique
+          - not_null
+      - name: comp_id_company
+        description: "NK — Identificador natural da empresa"
+        tests:
+          - not_null
+      - name: comp_no_company
+        description: "Nome da empresa"
+        tests:
+          - not_null
+      - name: comp_no_industry
+        description: "Setor de atuacao"
+        tests:
+          - not_null
+      - name: comp_qt_employee
+        description: "Quantidade de colaboradores"
+        tests:
+          - not_null
+      - name: comp_in_active
+        description: "Indicador ativo (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      - name: comp_dh_valid_from
+        description: "SCD2 — Inicio da validade"
+        tests:
+          - not_null
+      - name: comp_dh_valid_to
+        description: "SCD2 — Fim da validade (null=corrente)"
+      - name: comp_in_current
+        description: "SCD2 — Indicador versao corrente (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+
+  - name: dim_plans
+    description: "Gold — Dimensao planos de assinatura. SCD Type 1 (sobrescreve)"
+    columns:
+      - name: pln_sk
+        description: "SK — Surrogate key"
+        tests:
+          - unique
+          - not_null
+      - name: pln_id_plan
+        description: "NK — Identificador natural do plano"
+        tests:
+          - unique
+          - not_null
+      - name: pln_no_plan
+        description: "Nome do plano"
+        tests:
+          - not_null
+      - name: pln_no_type
+        description: "Tipo do plano"
+        tests:
+          - not_null
+      - name: pln_qt_monthly_credit
+        description: "Creditos mensais incluidos"
+        tests:
+          - not_null
+      - name: pln_vl_plan
+        description: "Valor mensal em R$"
+        tests:
+          - not_null
+      - name: pln_in_active
+        description: "Indicador ativo (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+  - name: dim_users
+    description: "Gold — Dimensao usuarios/colaboradores. SCD Type 1 (sobrescreve)"
+    columns:
+      - name: usr_sk
+        description: "SK — Surrogate key"
+        tests:
+          - unique
+          - not_null
+      - name: usr_id_user
+        description: "NK — Identificador natural do usuario"
+        tests:
+          - unique
+          - not_null
+      - name: usr_id_company
+        description: "FK — Empresa do usuario"
+        tests:
+          - not_null
+      - name: usr_no_user
+        description: "Nome completo"
+        tests:
+          - not_null
+      - name: usr_ds_email
+        description: "Email"
+        tests:
+          - not_null
+      - name: usr_no_role
+        description: "Cargo"
+        tests:
+          - not_null
+      - name: usr_in_active
+        description: "Indicador ativo (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+  - name: dim_booking_types
+    description: "Gold — Dimensao tipos de reserva. SCD Type 0 (estatica)"
+    columns:
+      - name: bkt_sk
+        description: "SK — Surrogate key"
+        tests:
+          - unique
+          - not_null
+      - name: bkt_id_booking_type
+        description: "NK — Identificador natural"
+        tests:
+          - unique
+          - not_null
+      - name: bkt_no_type
+        description: "Nome do tipo"
+        tests:
+          - not_null
+      - name: bkt_ds_type
+        description: "Descricao do tipo"
+      - name: bkt_in_active
+        description: "Indicador ativo (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+  - name: dim_booking_statuses
+    description: "Gold — Dimensao status de reserva. SCD Type 0 (estatica)"
+    columns:
+      - name: bks_sk
+        description: "SK — Surrogate key"
+        tests:
+          - unique
+          - not_null
+      - name: bks_id_status
+        description: "NK — Identificador natural"
+        tests:
+          - unique
+          - not_null
+      - name: bks_no_status
+        description: "Nome do status"
+        tests:
+          - not_null
+      - name: bks_ds_status
+        description: "Descricao do status"
+      - name: bks_in_terminal
+        description: "Indicador status terminal (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+
+  - name: dim_groups
+    description: "Gold — Dimensao grupos/redes de escritorios. SCD Type 1 (sobrescreve)"
+    columns:
+      - name: grp_sk
+        description: "SK — Surrogate key"
+        tests:
+          - unique
+          - not_null
+      - name: grp_id_group
+        description: "NK — Identificador natural"
+        tests:
+          - unique
+          - not_null
+      - name: grp_no_group
+        description: "Nome do grupo"
+        tests:
+          - not_null
+      - name: grp_ds_group
+        description: "Descricao"
+      - name: grp_in_active
+        description: "Indicador ativo (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+
+  - name: dim_booking_reasons
+    description: "Gold — Dimensao motivos de reserva. SCD Type 0 (estatica)"
+    columns:
+      - name: bkr_sk
+        description: "SK — Surrogate key"
+        tests:
+          - unique
+          - not_null
+      - name: bkr_id_reason
+        description: "NK — Identificador natural"
+        tests:
+          - unique
+          - not_null
+      - name: bkr_no_reason
+        description: "Nome do motivo"
+        tests:
+          - not_null
+      - name: bkr_ds_reason
+        description: "Descricao"
+
+  - name: dim_packages
+    description: "Gold — Dimensao pacotes adicionais de creditos. SCD Type 1 (sobrescreve)"
+    columns:
+      - name: pkg_sk
+        description: "SK — Surrogate key"
+        tests:
+          - unique
+          - not_null
+      - name: pkg_id_package
+        description: "NK — Identificador natural"
+        tests:
+          - unique
+          - not_null
+      - name: pkg_id_plan
+        description: "FK — Plano associado"
+        tests:
+          - not_null
+      - name: pkg_no_package
+        description: "Nome do pacote"
+        tests:
+          - not_null
+      - name: pkg_qt_credit
+        description: "Creditos incluidos"
+        tests:
+          - not_null
+      - name: pkg_vl_price
+        description: "Preco em R$"
+        tests:
+          - not_null
+      - name: pkg_in_active
+        description: "Indicador ativo (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+  - name: fct_bookings
+    description: "Gold — Fato principal de reservas. Incremental com merge. Grain: 1 linha por reserva"
+    columns:
+      - name: fbk_sk
+        description: "SK — Surrogate key do fato"
+        tests:
+          - unique
+          - not_null
+      - name: fbk_id_booking
+        description: "NK — Identificador natural da reserva"
+        tests:
+          - unique
+          - not_null
+      - name: fbk_sk_date
+        description: "FK/SK — Dimensao data"
+        tests:
+          - not_null
+      - name: fbk_sk_space
+        description: "FK/SK — Dimensao espaco"
+        tests:
+          - not_null
+      - name: fbk_sk_user
+        description: "FK/SK — Dimensao usuario"
+        tests:
+          - not_null
+      - name: fbk_sk_company
+        description: "FK/SK — Dimensao empresa"
+        tests:
+          - not_null
+      - name: fbk_sk_group
+        description: "FK/SK — Dimensao grupo"
+        tests:
+          - not_null
+      - name: fbk_sk_plan
+        description: "FK/SK — Dimensao plano"
+        tests:
+          - not_null
+      - name: fbk_sk_booking_type
+        description: "FK/SK — Dimensao tipo de reserva"
+        tests:
+          - not_null
+      - name: fbk_sk_status
+        description: "FK/SK — Dimensao status"
+        tests:
+          - not_null
+      - name: fbk_sk_reason
+        description: "FK/SK — Dimensao motivo"
+        tests:
+          - not_null
+      - name: fbk_no_app_type
+        description: "Degenerate dimension — Canal de origem"
+        tests:
+          - not_null
+      - name: fbk_qt_credit
+        description: "Creditos consumidos"
+        tests:
+          - not_null
+      - name: fbk_vl_credit_money
+        description: "Valor monetario dos creditos"
+        tests:
+          - not_null
+      - name: fbk_qt_duration_hour
+        description: "Duracao em horas (calculada)"
+      - name: fbk_dh_check_in
+        description: "Timestamp check-in"
+      - name: fbk_dh_check_out
+        description: "Timestamp check-out"
+      - name: fbk_dt_booking
+        description: "Data da reserva"
+        tests:
+          - not_null
+      - name: fbk_in_cancelled
+        description: "Indicador cancelamento (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      - name: fbk_in_no_show
+        description: "Indicador no-show (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+      - name: fbk_in_future
+        description: "Indicador reserva futura (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]

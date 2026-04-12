@@ -1,9 +1,10 @@
 {{ config(
   materialized = 'table',
   tags = ['silver', 'intermediate', 'dimension']
-) }}
+) }} 
 
-WITH source AS (
+-- athena / iceberg (prod):-- table_type = 'iceberg',-- format = 'parquet' -- sem particionamento: volume baixo (~ 200 registros) 
+  WITH source AS (
 
   SELECT
     package_id,
@@ -20,15 +21,15 @@ WITH source AS (
 cleaned AS (
   SELECT
     CAST(
-      package_id AS INTEGER
+      package_id AS bigint
     ) AS pkg_id_package,
     CAST(
-      plan_id AS INTEGER
+      plan_id AS bigint
     ) AS pkg_id_plan,
     COALESCE(TRIM(package_name), {{ var("nao_inf") }}) AS pkg_no_package,
-    COALESCE(CAST(credits_included AS INTEGER), 0) AS pkg_qt_credit,
+    COALESCE(CAST(credits_included AS bigint), 0) AS pkg_qt_credit,
     COALESCE(CAST(price AS DECIMAL(12, 2)), 0.00) AS pkg_vl_price,
-    COALESCE(CAST(is_active AS INTEGER), 0) AS pkg_in_active,
+    COALESCE(CAST(is_active AS bigint), 0) AS pkg_in_active,
     CAST(
       created_at AS TIMESTAMP
     ) AS pkg_dh_creation,
