@@ -1,0 +1,10 @@
+bkr_sk,bkr_id_reason,bkr_no_reason,bkr_ds_reason
+8f14e45fceea167a5a36dedd4bea2543,7,Interview,Entrevista presencial com candidato
+a87ff679a2f3e71d9181a67b7542122c,4,Workshop,Workshop ou treinamento
+c9f0f895fb98ab9159f51fd0297e236d,8,Event,Evento corporativo ou social
+eccbc87e4b5ce2fe28308fd9f2a7baf3,3,Client Meeting,Reunião com cliente externo
+1679091c5a880faf6fb5e6087eb1b2dc,6,Offsite,Dia de trabalho fora do escritório principal
+c4ca4238a0b923820dcc509a6f75849b,1,Focus Work,Trabalho individual que exige concentração
+c81e728d9d4c2f636f067f89cc14862c,2,Team Meeting,Reunião presencial com equipe
+e4da3b7fbbce2345d7772b0674a318d5,5,Onboarding,Integração de novo colaborador
+45c48cce2e2d7fbdea1afc51c7c6ad26,9,Other,Outro motivo não categorizado

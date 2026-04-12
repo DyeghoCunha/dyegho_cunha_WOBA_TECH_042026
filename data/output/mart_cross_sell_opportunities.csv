@@ -1,0 +1,185 @@
+comp_id_company,comp_no_company,comp_no_industry,comp_qt_employee,mcs_qt_types_used,mcs_qt_total_booking,mcs_qt_total_credit,mcs_ds_types_used,mcs_ds_suggested_types,mcs_qt_cross_sell_potential,mcs_no_opportunity_score
+177,Caldeira Gomes S.A.,Consulting,500,5,21,1147,"Day Use, Dedicated Desk, Event Space, Meeting Room, Private Room",Hot Desk,1,Low
+31,Fogaça Ribeiro - EI,Healthcare,50,5,19,578,"Day Use, Dedicated Desk, Event Space, Hot Desk, Private Room",Meeting Room,1,Low
+72,Rocha,E-commerce,200,6,517,23065,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+66,Ramos Pinto - EI,Human Resources,100,6,461,17028,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+15,Mendes,Logistics,1000,6,457,18744,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+171,Gomes Alves Ltda.,Real Estate,5000,6,445,18044,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+193,Melo,Education,200,6,444,16491,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+23,Freitas,Human Resources,20,6,442,17125,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+131,da Luz Peixoto e Filhos,Education,20,6,440,17477,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+3,Monteiro,Insurance,10,6,440,19333,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+130,da Mota,Education,2000,6,438,17360,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+138,Nascimento Vieira e Filhos,Human Resources,200,6,430,16279,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+139,Porto,Marketing & Advertising,10,6,411,15844,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+99,Costa,Non-profit,100,6,410,17455,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+58,Vieira,Insurance,500,6,403,17292,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+182,Lopes - ME,Media & Entertainment,100,6,395,17165,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+82,da Mota,Technology,20,6,393,15362,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+43,Moreira,E-commerce,5000,6,390,15727,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+188,Fernandes - ME,Legal,1000,6,383,14729,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+98,Pinto Martins S/A,Human Resources,5000,6,383,14402,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+176,Souza,Legal,200,6,374,14511,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+5,da Luz,Media & Entertainment,50,6,373,14874,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+22,Rocha Ltda.,Marketing & Advertising,200,6,369,14759,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+20,Moraes da Costa S/A,SaaS,100,6,369,15096,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+107,Barbosa,Legal,1000,6,368,13791,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+62,Pires,Logistics,1000,6,368,14840,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+123,Barros,Real Estate,10,6,363,14920,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+47,Porto,SaaS,200,6,360,15329,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+183,da Mata S.A.,Telecommunications,1000,6,358,14019,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+180,Cavalcanti,Healthcare,200,6,354,12515,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+76,Nascimento,SaaS,200,6,351,13162,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+8,Pires,Logistics,50,6,347,13958,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+38,Silveira Teixeira e Filhos,Logistics,5,6,342,14030,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+172,Lima - ME,Non-profit,5000,6,338,13662,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+175,da Conceição,Real Estate,10,6,334,13629,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+191,Silveira,Education,10,6,333,14007,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+129,Castro e Filhos,Education,10,6,330,12481,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+146,Jesus,Insurance,20,6,329,12055,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+71,Teixeira,Telecommunications,500,6,324,12747,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+32,Sales Pereira S.A.,Marketing & Advertising,20,6,324,12586,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+54,Oliveira,Consulting,10,6,323,14442,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+165,Monteiro,Non-profit,5000,6,317,11683,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+163,Farias Cardoso Ltda.,Architecture & Design,2000,6,317,12563,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+133,da Cunha S.A.,SaaS,1000,6,317,11172,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+24,Novaes,Insurance,5,6,316,12076,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+197,da Conceição,SaaS,100,6,316,11796,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+117,Martins,Human Resources,100,6,309,12554,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+84,Fogaça,Human Resources,100,6,308,12477,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+134,da Cruz,Human Resources,10,6,308,11666,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+49,Mendes Peixoto e Filhos,Media & Entertainment,10,6,301,12746,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+44,Monteiro,Logistics,5,6,301,11725,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+52,Novaes,Legal,20,6,299,11337,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+132,Ramos,Legal,200,6,298,11901,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+153,Barros,Non-profit,100,6,298,11683,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+108,Gonçalves,Real Estate,2000,6,297,9627,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+198,Oliveira,Human Resources,5,6,295,10067,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+113,Almeida,Marketing & Advertising,5000,6,294,11769,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+154,Lopes - EI,Logistics,200,6,293,11984,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+181,Dias,Media & Entertainment,5000,6,291,11211,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+26,Santos Ltda.,Human Resources,100,6,289,11531,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+7,Silva Ltda.,Education,2000,6,289,10369,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+42,Porto e Filhos,Human Resources,1000,6,287,10444,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+91,Nascimento,Insurance,20,6,287,11887,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+16,Ribeiro Lopes Ltda.,Logistics,2000,6,285,9673,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+63,Souza da Cunha S/A,Consulting,1000,6,284,11768,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+56,Cardoso,Consulting,200,6,283,11138,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+14,Ferreira S.A.,E-commerce,20,6,280,10503,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+137,Martins,Telecommunications,5,6,280,10991,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+27,Ramos Costa e Filhos,Insurance,500,6,278,10370,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+92,Nogueira Pires S.A.,Technology,10,6,278,12313,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+104,Costela - ME,Telecommunications,1000,6,276,11588,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+103,da Costa,Logistics,2000,6,273,10395,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+112,Porto Gonçalves Ltda.,Manufacturing,1000,6,272,10704,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+125,Rezende e Filhos,Manufacturing,5,6,268,9910,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+100,Alves Barbosa - EI,Media & Entertainment,1000,6,266,10571,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+142,Aragão,Architecture & Design,500,6,266,9566,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+161,Costela,Media & Entertainment,20,6,265,9329,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+35,Dias Castro e Filhos,Technology,2000,6,265,11714,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+59,Souza,Telecommunications,10,6,264,8910,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+70,Silveira S.A.,Financial Services,2000,6,264,10534,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+164,Correia e Filhos,Logistics,20,6,263,10474,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+95,da Cruz,Real Estate,50,6,263,9322,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+114,Aragão Moreira - EI,Healthcare,1000,6,259,12382,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+128,Jesus S/A,Financial Services,1000,6,257,9033,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+68,Carvalho Pires Ltda.,Architecture & Design,500,6,256,11439,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+75,Novaes,Media & Entertainment,5,6,256,8823,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+25,Barros Souza - ME,Financial Services,50,6,255,10575,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+80,da Mata S.A.,E-commerce,10,6,254,9710,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+30,da Mata,Education,20,6,253,9522,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+61,Lima,Telecommunications,10,6,252,9478,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+106,Moraes,Technology,20,6,252,9664,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+189,das Neves,Marketing & Advertising,2000,6,251,9276,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+10,Ramos,Financial Services,5,6,249,10170,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+64,Martins,Architecture & Design,10,6,247,10229,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+149,Jesus S/A,Marketing & Advertising,500,6,247,10053,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+28,Alves,Human Resources,5,6,245,8847,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+179,Fogaça,Consulting,1000,6,245,9164,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+174,da Rocha Viana - EI,Consulting,500,6,245,9278,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+157,das Neves - ME,Legal,2000,6,241,9950,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+160,Ferreira,Healthcare,5,6,238,9153,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+74,Vieira Ltda.,Insurance,20,6,238,9665,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+96,Fernandes - ME,Media & Entertainment,5,6,235,8620,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+81,Porto,Technology,5,6,233,9244,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+51,Lopes,Media & Entertainment,10,6,229,8807,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+192,Peixoto Duarte - EI,SaaS,5,6,226,8741,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+86,Alves Sales S.A.,Healthcare,20,6,226,7677,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+185,Melo,Consulting,2000,6,226,9111,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+170,Correia e Filhos,Technology,1000,6,222,8210,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+6,Cardoso - EI,Telecommunications,5000,6,222,9657,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+200,Cavalcanti Costela S.A.,Telecommunications,1000,6,222,9456,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+187,Duarte,Architecture & Design,2000,6,221,9127,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+13,Lopes Oliveira Ltda.,Non-profit,5,6,221,9654,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+39,Jesus,Education,500,6,217,7491,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+155,Santos,E-commerce,2000,6,215,7702,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+79,Oliveira,Marketing & Advertising,50,6,212,8305,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+143,Vieira,Consulting,500,6,211,8040,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+69,da Costa,Financial Services,2000,6,209,8920,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+168,Barbosa,E-commerce,2000,6,209,8571,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+156,Barros Novaes - ME,Consulting,500,6,209,7380,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+60,Ferreira - EI,Manufacturing,5000,6,207,7590,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+17,da Mata,E-commerce,10,6,206,7313,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+88,Melo S/A,Legal,5,6,203,7917,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+136,Moura,Education,50,6,200,7400,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+147,da Rosa,Architecture & Design,10,6,200,7686,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+90,da Mata,Non-profit,50,6,197,7831,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+105,Pires,Manufacturing,1000,6,197,7142,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+127,Souza,Architecture & Design,5000,6,192,8621,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+178,Rezende e Filhos,Healthcare,10,6,192,8861,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+169,da Costa,Financial Services,10,6,190,6954,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+2,Vieira Ltda.,Real Estate,200,6,189,6437,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+101,Moura Carvalho S.A.,Human Resources,50,6,188,7103,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+73,Gonçalves,Healthcare,2000,6,187,7247,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+77,Pereira e Filhos,Insurance,1000,6,186,7677,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+89,Caldeira Fogaça - ME,Consulting,50,6,184,7233,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+1,Silveira Alves e Filhos,E-commerce,50,6,183,6686,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+140,Gomes - EI,Telecommunications,200,6,180,7036,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+102,Mendes e Filhos,Architecture & Design,5,6,176,6930,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+53,Moreira,Media & Entertainment,100,6,174,6664,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+119,Barbosa S.A.,Manufacturing,100,6,170,7257,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+162,Rodrigues Novaes e Filhos,Non-profit,100,6,161,6439,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+21,Sales - EI,E-commerce,2000,6,154,6693,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+37,Ribeiro Alves S.A.,Real Estate,1000,6,153,6372,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+122,Rodrigues,Logistics,500,6,149,4840,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+173,da Rocha,SaaS,100,6,148,5837,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+115,Teixeira - ME,Legal,20,6,143,5251,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+195,Cunha Lima e Filhos,Technology,20,6,140,5408,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+40,Novaes S/A,Education,200,6,139,5554,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+57,Cavalcanti,Manufacturing,2000,6,131,5081,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+194,da Rocha Cunha - EI,Manufacturing,100,6,124,5117,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+29,Nascimento Castro Ltda.,Non-profit,1000,6,122,5022,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+150,Cardoso,Financial Services,20,6,114,4359,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+141,Jesus Almeida Ltda.,Real Estate,20,6,103,3733,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+151,Monteiro,Financial Services,2000,6,90,4187,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+67,Monteiro,Consulting,100,6,74,2730,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+109,da Mota,Logistics,5000,6,68,2612,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+111,Vieira,Media & Entertainment,500,6,61,2124,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+12,das Neves,Manufacturing,20,6,60,1963,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+196,da Cruz Lopes S/A,Telecommunications,5,6,57,2441,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+190,Cunha,Education,5000,6,57,1393,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+148,Rocha,Logistics,500,6,55,2006,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+34,Porto,Legal,5000,6,53,1987,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+87,Sales,Legal,10,6,53,1936,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+41,da Rosa Ltda.,Healthcare,1000,6,52,1692,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+152,Dias e Filhos,Telecommunications,500,6,51,1549,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+124,Alves S.A.,Human Resources,100,6,50,2002,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+97,Moreira Barros e Filhos,Education,500,6,46,1921,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+85,Alves,Manufacturing,500,6,43,2367,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+18,Sales da Paz S.A.,Consulting,1000,6,43,1436,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+11,Rocha S/A,Media & Entertainment,100,6,41,1392,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+158,da Conceição,Insurance,200,6,34,1141,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+83,Barros Teixeira S/A,Insurance,500,6,32,1147,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+110,Martins,Insurance,20,6,30,1044,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+50,Cardoso S.A.,Marketing & Advertising,50,6,27,989,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+65,Vieira,Telecommunications,10,6,26,866,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+126,Moura,Non-profit,100,6,25,816,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+166,Araújo,SaaS,500,6,25,908,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+135,Moraes,Manufacturing,200,6,24,864,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+120,da Paz S/A,Marketing & Advertising,20,6,23,835,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+167,Pires,Education,5,6,23,834,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+121,Azevedo - EI,Architecture & Design,5,6,23,1256,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+46,Gomes Moraes Ltda.,Consulting,50,6,21,874,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+55,Costela e Filhos,Telecommunications,100,6,21,689,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+94,Nogueira,Human Resources,5,6,21,730,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low
+145,Ferreira Moreira - EI,Architecture & Design,200,6,20,996,"Day Use, Dedicated Desk, Event Space, Hot Desk, Meeting Room, Private Room",,0,Low

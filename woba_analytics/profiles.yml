@@ -12,6 +12,7 @@ woba_analytics:
       config:
         access_mode: 'automatic'
 
+
     # prod:
     #   type: athena
     #   s3_staging_dir: "s3://woba-dbt-staging/athena-results/"

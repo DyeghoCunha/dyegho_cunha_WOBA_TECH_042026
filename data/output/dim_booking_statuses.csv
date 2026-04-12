@@ -1,0 +1,7 @@
+bks_sk,bks_id_status,bks_no_status,bks_ds_status,bks_in_terminal
+a87ff679a2f3e71d9181a67b7542122c,4,Cancelled,Reserva cancelada pelo usuário ou empresa,1
+eccbc87e4b5ce2fe28308fd9f2a7baf3,3,Completed,Reserva realizada com check-in e check-out,1
+1679091c5a880faf6fb5e6087eb1b2dc,6,Expired,Reserva expirou sem confirmação,1
+c4ca4238a0b923820dcc509a6f75849b,1,Pending,Reserva aguardando confirmação,0
+e4da3b7fbbce2345d7772b0674a318d5,5,No Show,Usuário não compareceu à reserva,1
+c81e728d9d4c2f636f067f89cc14862c,2,Confirmed,Reserva confirmada pelo espaço,0
