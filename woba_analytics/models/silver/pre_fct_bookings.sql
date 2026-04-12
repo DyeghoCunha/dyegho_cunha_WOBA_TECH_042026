@@ -1,7 +1,15 @@
 {{ config(
   materialized = 'table',
   tags = ['silver', 'intermediate', 'fact']
-) }} -- athena / iceberg (prod):-- materialized = 'incremental',-- incremental_strategy = 'merge',-- unique_key = 'bkg_id_booking',-- table_type = 'iceberg',-- format = 'parquet',-- partitioned_by = ['month(bkg_dt_booking)'],-- table_properties ={ 'optimize_rewrite_delete_file_threshold': '2' } WITH source AS (
+) }} 
+-- athena / iceberg (prod):-- materialized = 'incremental',
+-- incremental_strategy = 'merge',
+-- unique_key = 'bkg_id_booking',
+-- table_type = 'iceberg',
+-- format = 'parquet',-- partitioned_by = ['month(bkg_dt_booking)'],
+-- table_properties ={ 'optimize_rewrite_delete_file_threshold': '2' } 
+
+WITH source AS (
 
   SELECT
     booking_id,

@@ -1,9 +1,9 @@
 {{ config(
   materialized = 'table',
   tags = ['silver', 'intermediate', 'dimension']
-) }} -- athena / iceberg (prod):-- table_type = 'iceberg',-- format = 'parquet' -- sem particionamento: volume baixo (
-  ~ 200 registros
-) WITH source AS (
+) }} 
+-- athena / iceberg (prod):-- table_type = 'iceberg',-- format = 'parquet' -- sem particionamento: volume baixo (~ 200 registros) 
+  WITH source AS (
 
   SELECT
     company_id,
