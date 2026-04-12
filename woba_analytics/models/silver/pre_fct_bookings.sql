@@ -1,9 +1,7 @@
 {{ config(
   materialized = 'table',
   tags = ['silver', 'intermediate', 'fact']
-) }}
-
-WITH source AS (
+) }} -- athena / iceberg (prod):-- materialized = 'incremental',-- incremental_strategy = 'merge',-- unique_key = 'bkg_id_booking',-- table_type = 'iceberg',-- format = 'parquet',-- partitioned_by = ['month(bkg_dt_booking)'],-- table_properties ={ 'optimize_rewrite_delete_file_threshold': '2' } WITH source AS (
 
   SELECT
     booking_id,
@@ -34,36 +32,36 @@ WITH source AS (
 cleaned AS (
   SELECT
     CAST(
-      booking_id AS INTEGER
+      booking_id AS bigint
     ) AS bkg_id_booking,
     CAST(
-      date_id AS INTEGER
+      date_id AS bigint
     ) AS bkg_id_date,
     CAST(
-      space_id AS INTEGER
+      space_id AS bigint
     ) AS bkg_id_space,
     CAST(
-      user_id AS INTEGER
+      user_id AS bigint
     ) AS bkg_id_user,
     CAST(
-      company_id AS INTEGER
+      company_id AS bigint
     ) AS bkg_id_company,
     CAST(
-      group_id AS INTEGER
+      group_id AS bigint
     ) AS bkg_id_group,
     CAST(
-      plan_id AS INTEGER
+      plan_id AS bigint
     ) AS bkg_id_plan,
     CAST(
-      booking_type_id AS INTEGER
+      booking_type_id AS bigint
     ) AS bkg_id_booking_type,
     CAST(
-      status_id AS INTEGER
+      status_id AS bigint
     ) AS bkg_id_status,
     CAST(
-      reason_id AS INTEGER
+      reason_id AS bigint
     ) AS bkg_id_reason,
-    COALESCE(CAST(credits AS INTEGER), 0) AS bkg_qt_credit,
+    COALESCE(CAST(credits AS bigint), 0) AS bkg_qt_credit,
     COALESCE(CAST(credits_in_money AS DECIMAL(12, 2)), 0.00) AS bkg_vl_credit_money,
     CAST(
       check_in_datetime AS TIMESTAMP
@@ -73,9 +71,9 @@ cleaned AS (
     ) AS bkg_dh_check_out,
     CAST(check_in_latitude AS DECIMAL(10, 6)) AS bkg_vl_check_in_lat,
     CAST(check_in_longitude AS DECIMAL(10, 6)) AS bkg_vl_check_in_lon,
-    COALESCE(CAST(is_cancelled AS INTEGER), 0) AS bkg_in_cancelled,
-    COALESCE(CAST(is_no_show AS INTEGER), 0) AS bkg_in_no_show,
-    COALESCE(CAST(is_future AS INTEGER), 0) AS bkg_in_future,
+    COALESCE(CAST(is_cancelled AS bigint), 0) AS bkg_in_cancelled,
+    COALESCE(CAST(is_no_show AS bigint), 0) AS bkg_in_no_show,
+    COALESCE(CAST(is_future AS bigint), 0) AS bkg_in_future,
     COALESCE({{ clean_string('app_type') }}, 'unknown') AS bkg_no_app_type,
     CAST(
       created_at AS TIMESTAMP
@@ -95,7 +93,7 @@ cleaned AS (
       )
       ELSE NULL
     END AS bkg_qt_duration_hour,
-    strptime(cast(date_id as varchar), '%Y%m%d')::date AS bkg_dt_booking
+    strptime(CAST(date_id AS VARCHAR), '%Y%m%d') :: DATE AS bkg_dt_booking
   FROM
     source
 ),

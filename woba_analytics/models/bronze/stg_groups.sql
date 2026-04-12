@@ -5,7 +5,7 @@
 
 SELECT
     CAST(
-        group_id AS INTEGER
+        group_id AS bigint
     ) AS group_id,
     TRIM(group_name) AS group_name,
     TRIM(group_description) AS group_description,

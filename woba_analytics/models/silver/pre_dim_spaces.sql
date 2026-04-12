@@ -1,9 +1,9 @@
 {{ config(
   materialized = 'table',
   tags = ['silver', 'intermediate', 'dimension']
-) }}
-
-WITH source AS (
+) }} -- athena / iceberg (prod):-- table_type = 'iceberg',-- format = 'parquet' -- sem particionamento: volume baixo (
+  ~ 500 registros
+) WITH source AS (
 
   SELECT
     space_id,
@@ -34,7 +34,7 @@ WITH source AS (
 cleaned AS (
   SELECT
     CAST(
-      space_id AS INTEGER
+      space_id AS bigint
     ) AS spc_id_space,
     COALESCE(TRIM(space_name), {{ var("nao_inf") }}) AS spc_no_space,
     {{ clean_string('vanity_name') }} AS spc_no_vanity,
@@ -48,15 +48,15 @@ cleaned AS (
     COALESCE(TRIM(timezone), 'America/Sao_Paulo') AS spc_no_timezone,
     COALESCE(TRIM(space_type), {{ var("nao_inf") }}) AS spc_no_type,
     COALESCE(TRIM(category), {{ var("nao_inf") }}) AS spc_no_category,
-    COALESCE(CAST(LEVEL AS INTEGER), 1) AS spc_qt_level,
+    COALESCE(CAST(LEVEL AS bigint), 1) AS spc_qt_level,
     COALESCE(TRIM(tier), {{ var("nao_inf") }}) AS spc_no_tier,
-    COALESCE(CAST(total_seats AS INTEGER), 0) AS spc_qt_total_seat,
-    COALESCE(CAST(available_seats AS INTEGER), 0) AS spc_qt_avail_seat,
-    COALESCE(CAST(total_private_rooms AS INTEGER), 0) AS spc_qt_private_room,
+    COALESCE(CAST(total_seats AS bigint), 0) AS spc_qt_total_seat,
+    COALESCE(CAST(available_seats AS bigint), 0) AS spc_qt_avail_seat,
+    COALESCE(CAST(total_private_rooms AS bigint), 0) AS spc_qt_private_room,
     CAST(
-      group_id AS INTEGER
+      group_id AS bigint
     ) AS spc_id_group,
-    COALESCE(CAST(is_active AS INTEGER), 0) AS spc_in_active,
+    COALESCE(CAST(is_active AS bigint), 0) AS spc_in_active,
     CAST(
       created_at AS TIMESTAMP
     ) AS spc_dh_creation,

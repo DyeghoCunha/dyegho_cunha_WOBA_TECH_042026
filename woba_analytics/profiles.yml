@@ -8,8 +8,10 @@ woba_analytics:
       schema: main
       threads: 4
 
-    # Configuração de produção para AWS Athena + Iceberg
-    # Descomente e configure as variáveis de ambiente para uso em produção
+
+      config:
+        access_mode: 'automatic'
+
     # prod:
     #   type: athena
     #   s3_staging_dir: "s3://woba-dbt-staging/athena-results/"

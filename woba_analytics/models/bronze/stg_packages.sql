@@ -5,14 +5,14 @@
 
 SELECT
     CAST(
-        package_id AS INTEGER
+        package_id AS bigint
     ) AS package_id,
     CAST(
-        plan_id AS INTEGER
+        plan_id AS bigint
     ) AS plan_id,
     TRIM(package_name) AS package_name,
     CAST(
-        credits_included AS INTEGER
+        credits_included AS bigint
     ) AS credits_included,
     CAST(price AS DECIMAL(12, 2)) AS price,
     CAST(

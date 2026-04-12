@@ -1,0 +1,240 @@
+version: 2
+
+models:
+
+  - name: mart_credit_utilization
+    description: "Gold/Mart — Taxa de utilizacao de creditos por empresa nos ultimos 3 meses, segmentada por tipo de plano, comparada com media geral. Responde a query analitica da Parte 2"
+    columns:
+      - name: comp_id_company
+        description: "Identificador da empresa"
+        tests:
+          - not_null
+      - name: comp_no_company
+        description: "Nome da empresa"
+        tests:
+          - not_null
+      - name: comp_no_industry
+        description: "Setor de atuacao"
+      - name: pln_no_type
+        description: "Tipo do plano"
+        tests:
+          - not_null
+      - name: dat_no_year_month
+        description: "Ano-mes de referencia"
+        tests:
+          - not_null
+      - name: mcu_qt_credit_used
+        description: "Creditos utilizados no periodo"
+        tests:
+          - not_null
+      - name: mcu_qt_booking
+        description: "Quantidade de reservas no periodo"
+        tests:
+          - not_null
+      - name: mcu_pc_utilization
+        description: "Taxa de utilizacao percentual"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 10000
+      - name: mcu_pc_avg_general
+        description: "Media geral de utilizacao"
+        tests:
+          - not_null
+      - name: mcu_pc_avg_plan_type
+        description: "Media de utilizacao por tipo de plano"
+      - name: mcu_vl_diff_vs_general
+        description: "Diferenca vs media geral (p.p.)"
+      - name: mcu_vl_diff_vs_plan_type
+        description: "Diferenca vs media do tipo de plano (p.p.)"
+      - name: mcu_in_churn_risk
+        description: "Indicador risco de churn - utilizacao abaixo de 30% (1=sim, 0=nao)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
+
+  - name: mart_company_cohort
+    description: "Gold/Mart — Cohort analysis. Agrupa empresas por mes da primeira reserva e acompanha retencao e utilizacao ao longo do tempo"
+    columns:
+      - name: mcc_no_cohort_month
+        description: "Mes do cohort (primeira reserva)"
+        tests:
+          - not_null
+      - name: mcc_qt_months_since_first
+        description: "Meses desde a primeira reserva"
+        tests:
+          - not_null
+      - name: mcc_qt_company_active
+        description: "Empresas ativas no periodo"
+        tests:
+          - not_null
+      - name: mcc_qt_total_booking
+        description: "Total de reservas do cohort no periodo"
+        tests:
+          - not_null
+      - name: mcc_qt_total_credit
+        description: "Total de creditos usados"
+        tests:
+          - not_null
+      - name: mcc_vl_total_money
+        description: "Valor monetario total"
+        tests:
+          - not_null
+      - name: mcc_qt_avg_booking_per_company
+        description: "Media de reservas por empresa"
+
+
+  - name: mart_space_performance
+    description: "Gold/Mart — Performance dos espacos parceiros. Metricas de bookings, creditos, receita, ocupacao, no-show, cancelamento. Sustenta o dashboard do Cenario A"
+    columns:
+      - name: spc_id_space
+        description: "Identificador do espaco"
+        tests:
+          - not_null
+      - name: spc_no_space
+        description: "Nome do espaco"
+        tests:
+          - not_null
+      - name: spc_no_city
+        description: "Cidade"
+      - name: dat_no_year_month
+        description: "Ano-mes de referencia"
+        tests:
+          - not_null
+      - name: msp_qt_total_booking
+        description: "Total de reservas"
+        tests:
+          - not_null
+      - name: msp_vl_total_revenue
+        description: "Receita total"
+        tests:
+          - not_null
+      - name: msp_qt_completed
+        description: "Reservas completadas"
+      - name: msp_qt_no_show
+        description: "Quantidade de no-shows"
+      - name: msp_qt_cancelled
+        description: "Quantidade de cancelamentos"
+      - name: msp_qt_unique_company
+        description: "Empresas unicas atendidas"
+      - name: msp_qt_unique_user
+        description: "Usuarios unicos atendidos"
+      - name: msp_pc_no_show_rate
+        description: "Taxa de no-show percentual"
+      - name: msp_pc_cancellation_rate
+        description: "Taxa de cancelamento percentual"
+      - name: msp_pc_completion_rate
+        description: "Taxa de conclusao percentual"
+      - name: msp_vl_revenue_per_seat
+        description: "Receita por assento (proxy eficiencia)"
+
+
+  - name: mart_cross_sell_opportunities
+    description: "Gold/Mart — Oportunidades de cross-sell. Identifica empresas que usam poucos tipos de booking e poderiam experimentar outros"
+    columns:
+      - name: comp_id_company
+        description: "Identificador da empresa"
+        tests:
+          - not_null
+      - name: comp_no_company
+        description: "Nome da empresa"
+        tests:
+          - not_null
+      - name: mcs_qt_types_used
+        description: "Quantidade de tipos de booking utilizados"
+        tests:
+          - not_null
+      - name: mcs_qt_total_booking
+        description: "Total de reservas"
+        tests:
+          - not_null
+      - name: mcs_ds_types_used
+        description: "Lista dos tipos utilizados"
+      - name: mcs_ds_suggested_types
+        description: "Tipos sugeridos para cross-sell"
+      - name: mcs_qt_cross_sell_potential
+        description: "Potencial de cross-sell (tipos faltantes)"
+        tests:
+          - not_null
+      - name: mcs_no_opportunity_score
+        description: "Score de oportunidade (High, Medium, Low)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['High', 'Medium', 'Low']
+
+  - name: mart_rfm_analysis
+    description: "Gold/Mart — RFM Analysis (Recency, Frequency, Monetary) por empresa. Segmenta empresas em perfis comportamentais para retencao, upsell e reativacao"
+    columns:
+      - name: comp_id_company
+        description: "Identificador da empresa"
+        tests:
+          - not_null
+      - name: comp_no_company
+        description: "Nome da empresa"
+        tests:
+          - not_null
+      - name: comp_no_industry
+        description: "Setor de atuacao"
+      - name: pln_no_type
+        description: "Tipo do plano"
+      - name: mrf_qt_days_since_last
+        description: "Recency — Dias desde a ultima reserva"
+        tests:
+          - not_null
+      - name: mrf_qt_frequency
+        description: "Frequency — Total de reservas nos ultimos 12 meses"
+        tests:
+          - not_null
+      - name: mrf_vl_monetary
+        description: "Monetary — Valor total de creditos nos ultimos 12 meses"
+        tests:
+          - not_null
+      - name: mrf_qt_recency_score
+        description: "Score de recency (1-5)"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 5
+      - name: mrf_qt_frequency_score
+        description: "Score de frequency (1-5)"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 5
+      - name: mrf_qt_monetary_score
+        description: "Score de monetary (1-5)"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 5
+      - name: mrf_qt_rfm_total
+        description: "Score RFM total (3-15)"
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 3
+              max_value: 15
+      - name: mrf_cd_rfm_segment
+        description: "Codigo RFM concatenado (ex: 555, 311)"
+        tests:
+          - not_null
+      - name: mrf_no_segment_label
+        description: "Label do segmento RFM"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Champions', 'Loyal Customers', 'New Customers', 'Potential Loyalists', 'Promising', 'At Risk', 'About to Sleep', 'Cant Lose Them', 'Hibernating', 'Lost', 'Other']
+      - name: mrf_qt_active_months
+        description: "Meses ativos nos ultimos 12 meses"
+      - name: mrf_qt_avg_duration_hour
+        description: "Duracao media das reservas em horas"
+      - name: mrf_dt_first_booking
+        description: "Data da primeira reserva"
+      - name: mrf_dt_last_booking
+        description: "Data da ultima reserva"

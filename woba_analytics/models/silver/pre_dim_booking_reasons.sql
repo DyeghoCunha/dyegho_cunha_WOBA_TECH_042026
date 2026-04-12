@@ -1,9 +1,9 @@
 {{ config(
   materialized = 'table',
   tags = ['silver', 'intermediate', 'dimension']
-) }}
-
-WITH source AS (
+) }} -- athena / iceberg (prod):-- table_type = 'iceberg',-- format = 'parquet' -- sem particionamento: volume baixo (
+  ~ 200 registros
+) WITH source AS (
 
   SELECT
     reason_id,
@@ -15,7 +15,7 @@ WITH source AS (
 cleaned AS (
   SELECT
     CAST(
-      reason_id AS INTEGER
+      reason_id AS bigint
     ) AS bkr_id_reason,
     COALESCE(TRIM(reason_name), {{ var("nao_inf") }}) AS bkr_no_reason,
     COALESCE(TRIM(reason_description), {{ var("nao_inf") }}) AS bkr_ds_reason

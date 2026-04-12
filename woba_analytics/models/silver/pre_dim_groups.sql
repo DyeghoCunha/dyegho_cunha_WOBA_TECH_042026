@@ -1,9 +1,9 @@
 {{ config(
   materialized = 'table',
   tags = ['silver', 'intermediate', 'dimension']
-) }}
-
-WITH source AS (
+) }} -- athena / iceberg (prod):-- table_type = 'iceberg',-- format = 'parquet' -- sem particionamento: volume baixo (
+  ~ 200 registros
+) WITH source AS (
 
   SELECT
     group_id,
@@ -18,11 +18,11 @@ WITH source AS (
 cleaned AS (
   SELECT
     CAST(
-      group_id AS INTEGER
+      group_id AS bigint
     ) AS grp_id_group,
     COALESCE(TRIM(group_name), {{ var("nao_inf") }}) AS grp_no_group,
     COALESCE(TRIM(group_description), {{ var("nao_inf") }}) AS grp_ds_group,
-    COALESCE(CAST(is_active AS INTEGER), 0) AS grp_in_active,
+    COALESCE(CAST(is_active AS bigint), 0) AS grp_in_active,
     CAST(
       created_at AS TIMESTAMP
     ) AS grp_dh_creation,

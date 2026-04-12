@@ -1,9 +1,9 @@
 {{ config(
   materialized = 'table',
   tags = ['silver', 'intermediate', 'dimension']
-) }}
-
-WITH source AS (
+) }} -- athena / iceberg (prod):-- table_type = 'iceberg',-- format = 'parquet' -- sem particionamento: volume baixo (
+  ~ 200 registros
+) WITH source AS (
 
   SELECT
     user_id,
@@ -20,15 +20,15 @@ WITH source AS (
 cleaned AS (
   SELECT
     CAST(
-      user_id AS INTEGER
+      user_id AS bigint
     ) AS usr_id_user,
     CAST(
-      company_id AS INTEGER
+      company_id AS bigint
     ) AS usr_id_company,
     COALESCE(TRIM(user_name), {{ var("nao_inf") }}) AS usr_no_user,
     COALESCE({{ clean_string('email') }}, {{ var("nao_inf") }}) AS usr_ds_email,
     COALESCE(TRIM(role), {{ var("nao_inf") }}) AS usr_no_role,
-    COALESCE(CAST(is_active AS INTEGER), 0) AS usr_in_active,
+    COALESCE(CAST(is_active AS bigint), 0) AS usr_in_active,
     CAST(
       created_at AS TIMESTAMP
     ) AS usr_dh_creation,

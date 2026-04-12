@@ -5,12 +5,12 @@
 
 SELECT
     CAST(
-        company_id AS INTEGER
+        company_id AS bigint
     ) AS company_id,
     TRIM(company_name) AS company_name,
     TRIM(industry) AS industry,
     CAST(
-        employee_count AS INTEGER
+        employee_count AS bigint
     ) AS employee_count,
     CAST(
         is_active AS BOOLEAN

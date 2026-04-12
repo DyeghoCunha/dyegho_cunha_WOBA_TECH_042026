@@ -5,7 +5,7 @@
 
 SELECT
     CAST(
-        space_id AS INTEGER
+        space_id AS bigint
     ) AS space_id,
     TRIM(space_name) AS space_name,
     TRIM(LOWER(vanity_name)) AS vanity_name,
@@ -20,20 +20,20 @@ SELECT
     TRIM(space_type) AS space_type,
     TRIM(category) AS category,
     CAST(
-        LEVEL AS INTEGER
+        LEVEL AS bigint
     ) AS LEVEL,
     TRIM(tier) AS tier,
     CAST(
-        total_seats AS INTEGER
+        total_seats AS bigint
     ) AS total_seats,
     CAST(
-        available_seats AS INTEGER
+        available_seats AS bigint
     ) AS available_seats,
     CAST(
-        total_private_rooms AS INTEGER
+        total_private_rooms AS bigint
     ) AS total_private_rooms,
     CAST(
-        group_id AS INTEGER
+        group_id AS bigint
     ) AS group_id,
     CAST(
         is_active AS BOOLEAN

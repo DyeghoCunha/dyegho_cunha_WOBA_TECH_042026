@@ -5,7 +5,7 @@
 
 SELECT
     CAST(
-        status_id AS INTEGER
+        status_id AS bigint
     ) AS status_id,
     TRIM(status_name) AS status_name,
     TRIM(status_description) AS status_description,
