@@ -344,7 +344,7 @@ Claude via claude.ai
 
 ---
 
-De coração, tentei fazer o melhor possível para garantir o meu lugar junto a equipe da WOBA, infelizmente devido a minha cirurgia eu não consegui entregar o teste a tempo, mas mesmo assim, fiz questão de terminar ele..
+De coração, tentei fazer o melhor possível para garantir o meu lugar junto a equipe da WOBA, infelizmente devido a minha cirurgia eu não consegui entregar o teste a tempo, mas mesmo assim, fiz questão de terminar ele.
 
 ## Autor
 
