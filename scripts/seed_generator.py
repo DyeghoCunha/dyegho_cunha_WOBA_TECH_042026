@@ -19,7 +19,6 @@
 import argparse
 import csv
 import logging
-import os
 import random
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -323,7 +322,6 @@ def generate_bookings(
     space_map = {s["space_id"]: s for s in spaces}
     user_map = {u["user_id"]: u for u in users}
     active_user_ids = [u["user_id"] for u in users if u["is_active"]]
-    company_ids = [c["company_id"] for c in companies]
     plan_ids = [p["plan_id"] for p in plans if p["is_active"]]
     group_ids = [g["group_id"] for g in groups]
     booking_type_ids = [bt["booking_type_id"] for bt in BOOKING_TYPES]
